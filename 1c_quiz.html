@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1C Enterprise — Test Topshirish</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d47;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --card: #131d2e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* BG pattern */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59,130,246,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 90% 80%, rgba(6,182,212,0.07) 0%, transparent 60%);
+    pointer-events:none; z-index:0;
+  }
+
+  /* ===== HOME SCREEN ===== */
+  #home {
+    position:relative; z-index:1;
+    display:flex; flex-direction:column; align-items:center;
+    padding: 60px 20px 80px;
+    min-height:100vh;
+  }
+  .logo-wrap {
+    display:flex; align-items:center; gap:14px; margin-bottom:16px;
+    animation: fadeDown 0.7s ease both;
+  }
+  .logo-icon {
+    width:52px; height:52px;
+    background: linear-gradient(135deg,var(--accent),var(--accent2));
+    border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Unbounded',sans-serif; font-size:20px; font-weight:800; color:#fff;
+    box-shadow: 0 0 32px rgba(59,130,246,0.4);
+  }
+  .brand { font-family:'Unbounded',sans-serif; font-size:22px; font-weight:800; letter-spacing:-0.5px; color:#fff; }
+  .brand span { color: var(--accent2); }
+
+  .hero-title {
+    font-family:'Unbounded',sans-serif;
+    font-size:clamp(28px,5vw,52px);
+    font-weight:800; text-align:center;
+    line-height:1.15; margin-bottom:14px;
+    animation: fadeDown 0.8s 0.1s ease both;
+    background: linear-gradient(135deg,#fff 30%,var(--accent2) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero-sub {
+    color:var(--muted); font-size:16px; text-align:center; max-width:480px;
+    line-height:1.7; margin-bottom:52px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .sections-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap:18px; width:100%; max-width:900px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .section-card {
+    background: var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:28px 26px;
+    cursor:pointer;
+    transition: all 0.28s cubic-bezier(.4,0,.2,1);
+    position:relative; overflow:hidden;
+  }
+  .section-card::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(59,130,246,0.06) 0%, transparent 60%);
+    opacity:0; transition:opacity 0.3s;
+  }
+  .section-card:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:0 0 30px rgba(59,130,246,0.2); }
+  .section-card:hover::before { opacity:1; }
+  .section-card.all-card { background: linear-gradient(135deg,#0f1d35,#1a2a4a); border-color:#2a3f6a; }
+  .section-card.all-card:hover { border-color:var(--accent2); box-shadow:0 0 36px rgba(6,182,212,0.25); }
+
+  .card-num {
+    font-family:'Unbounded',sans-serif; font-size:11px; font-weight:600;
+    color:var(--accent); letter-spacing:2px; text-transform:uppercase; margin-bottom:10px;
+  }
+  .all-card .card-num { color:var(--accent2); }
+  .card-title { font-family:'Unbounded',sans-serif; font-size:17px; font-weight:700; margin-bottom:8px; color:#fff; }
+  .card-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+  .card-arrow {
+    position:absolute; right:22px; bottom:22px;
+    width:34px; height:34px; border-radius:50%;
+    background: var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px; transition:all 0.25s;
+  }
+  .section-card:hover .card-arrow { background:var(--accent); color:#fff; transform:translate(2px,-2px); }
+  .all-card:hover .card-arrow { background:var(--accent2); }
+
+  /* ===== QUIZ SCREEN ===== */
+  #quiz {
+    display:none; position:relative; z-index:1;
+    min-height:100vh; padding:30px 20px 60px;
+    flex-direction:column; align-items:center;
+  }
+  #quiz.active { display:flex; }
+
+  .quiz-header {
+    width:100%; max-width:720px;
+    display:flex; align-items:center; gap:16px; margin-bottom:28px;
+  }
+  .back-btn {
+    background:var(--surface); border:1px solid var(--border);
+    color:var(--muted); border-radius:12px;
+    padding:10px 16px; cursor:pointer; font-size:13px;
+    font-family:'DM Sans',sans-serif;
+    transition:all 0.2s; white-space:nowrap;
+    flex-shrink:0;
+  }
+  .back-btn:hover { color:#fff; border-color:var(--accent); }
+  .quiz-info { flex:1; }
+  .quiz-section-name { font-family:'Unbounded',sans-serif; font-size:13px; font-weight:700; color:var(--accent2); margin-bottom:4px; }
+  .quiz-counter { font-size:13px; color:var(--muted); }
+
+  .progress-bar-wrap { width:100%; max-width:720px; margin-bottom:32px; }
+  .progress-track {
+    height:5px; background:var(--border); border-radius:99px; overflow:hidden;
+  }
+  .progress-fill {
+    height:100%; border-radius:99px;
+    background: linear-gradient(90deg,var(--accent),var(--accent2));
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 0 12px rgba(59,130,246,0.5);
+  }
+
+  .question-card {
+    width:100%; max-width:720px;
+    background:var(--card); border:1px solid var(--border);
+    border-radius:22px; padding:36px 32px 28px;
+    animation: fadeUp 0.45s ease both;
+  }
+  .q-number { font-size:12px; color:var(--muted); margin-bottom:14px; font-weight:500; letter-spacing:0.5px; }
+  .q-text { font-size:18px; font-weight:500; line-height:1.65; color:#f1f5f9; margin-bottom:28px; }
+
+  .options { display:flex; flex-direction:column; gap:12px; }
+  .option {
+    background:var(--surface2); border:1.5px solid var(--border);
+    border-radius:14px; padding:16px 20px;
+    cursor:pointer; font-size:15px; color:var(--text);
+    transition:all 0.2s; display:flex; align-items:center; gap:14px;
+    user-select:none;
+  }
+  .option:hover:not(.locked) { border-color:var(--accent); background:#1e2f4a; }
+  .option .opt-key {
+    width:28px; height:28px; border-radius:8px;
+    background:var(--border); display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; color:var(--muted);
+    flex-shrink:0; transition:all 0.2s;
+    font-family:'Unbounded',sans-serif;
+  }
+  .option:hover:not(.locked) .opt-key { background:var(--accent); color:#fff; }
+  .option.selected { border-color:var(--accent); background:#172140; }
+  .option.correct { border-color:var(--green) !important; background:#0f2b1c !important; color:#4ade80; }
+  .option.correct .opt-key { background:var(--green) !important; color:#fff !important; }
+  .option.wrong { border-color:var(--red) !important; background:#2b0f0f !important; color:#f87171; }
+  .option.wrong .opt-key { background:var(--red) !important; color:#fff !important; }
+  .option.locked { cursor:default; }
+
+  .feedback-icon { margin-left:auto; font-size:18px; flex-shrink:0; }
+
+  .next-btn {
+    margin-top:24px; width:100%;
+    background: linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff; border:none; border-radius:14px;
+    padding:16px; font-size:15px; font-weight:600;
+    cursor:pointer; font-family:'DM Sans',sans-serif;
+    transition:all 0.25s; display:none;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+  }
+  .next-btn:hover { transform:translateY(-2px); box-shadow: 0 8px 28px rgba(59,130,246,0.45); }
+  .next-btn.visible { display:block; animation: fadeUp 0.3s ease both; }
+
+  /* ===== RESULT SCREEN ===== */
+  #result {
+    display:none; position:relative; z-index:1;
+    min-height:100vh; padding:50px 20px 80px;
+    flex-direction:column; align-items:center;
+  }
+  #result.active { display:flex; }
+
+  .result-card {
+    width:100%; max-width:780px;
+    background:var(--card); border:1px solid var(--border);
+    border-radius:24px; padding:42px 36px;
+    animation:fadeUp 0.5s ease;
+  }
+  .result-top { text-align:center; margin-bottom:40px; }
+  .score-ring {
+    width:140px; height:140px; border-radius:50%;
+    margin:0 auto 22px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family:'Unbounded',sans-serif;
+    position:relative;
+  }
+  .score-ring svg { position:absolute; inset:0; width:100%; height:100%; }
+  .score-ring-val { font-size:36px; font-weight:800; position:relative; z-index:1; }
+  .score-ring-label { font-size:11px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; position:relative; z-index:1; }
+  .result-grade { font-family:'Unbounded',sans-serif; font-size:22px; font-weight:800; margin-bottom:10px; }
+  .result-msg { color:var(--muted); font-size:15px; line-height:1.7; max-width:480px; margin:0 auto; }
+  .result-stats {
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:24px;
+  }
+  .stat-pill {
+    padding:10px 20px; border-radius:99px;
+    font-size:13px; font-weight:600;
+    display:flex; align-items:center; gap:8px;
+  }
+  .stat-pill.green { background:#0f2b1c; color:#4ade80; border:1px solid #22c55e44; }
+  .stat-pill.red { background:#2b0f0f; color:#f87171; border:1px solid #ef444444; }
+
+  .result-divider { height:1px; background:var(--border); margin:32px 0; }
+
+  .result-section-title { font-family:'Unbounded',sans-serif; font-size:14px; font-weight:700; margin-bottom:16px; color:var(--muted); letter-spacing:1px; }
+  .result-list { display:flex; flex-direction:column; gap:10px; }
+  .result-item {
+    border-radius:12px; padding:14px 18px;
+    font-size:14px; display:flex; gap:12px; align-items:flex-start;
+    border:1px solid;
+  }
+  .result-item.ok { background:#0a1f13; border-color:#22c55e33; color:#86efac; }
+  .result-item.fail { background:#1a0a0a; border-color:#ef444433; color:#fca5a5; }
+  .result-item-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+  .result-item-body { flex:1; }
+  .result-item-q { color:var(--text); font-weight:500; margin-bottom:4px; line-height:1.5; }
+  .result-item-ans { font-size:12.5px; line-height:1.5; }
+
+  .retry-btn {
+    margin-top:32px; width:100%;
+    background: linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff; border:none; border-radius:14px;
+    padding:16px; font-size:15px; font-weight:600;
+    cursor:pointer; font-family:'DM Sans',sans-serif;
+    transition:all 0.25s;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+  }
+  .retry-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(59,130,246,0.45); }
+
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:none} }
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(22px)}  to{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home">
+  <div class="logo-wrap">
+    <div class="logo-icon">1C</div>
+    <div class="brand">Enterprise <span>Quiz</span></div>
+  </div>
+  <h1 class="hero-title">1C Enterprise<br>Bilimingizni sinang</h1>
+  <p class="hero-sub">100 ta savol asosida tuzilgan test. Bo'limni tanlang va bilimingizni imtihon qiling!</p>
+  <div class="sections-grid" id="sectionsGrid"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">← Orqaga</button>
+    <div class="quiz-info">
+      <div class="quiz-section-name" id="quizSectionName"></div>
+      <div class="quiz-counter" id="quizCounter"></div>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="question-card" id="questionCard">
+    <div class="q-number" id="qNumber"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="options" id="optionsWrap"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Keyingi savolga o'tish →</button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result">
+  <div class="result-card" id="resultCard"></div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  {q:"1C Enterprise nima?",opts:["Moliya hisobi tizimi","Buxgalteriya va boshqaruv dasturi","Grafik dizayn dasturi","Veb-brauzer"],ans:1},
+  {q:"1C Enterprise ning asosiy foydasi nima?",opts:["Rasm chizish","Hisob-kitoblarni avtomatlashtirish","Fayllarni saqlash","Dastur yozish"],ans:1},
+  {q:"1C Enterprise dasturi qaysi sohalarda ishlatiladi?",opts:["Sanoat mashinasozlikda","Buxgalteriya, savdo va ombor boshqaruvida","O'yin ishlab chiqishda","Internet brauzerda"],ans:1},
+  {q:"1C Enterprise tizimida axborot bazasi nima?",opts:["Foydalanuvchi interfeysi","Ma'lumotlar to'plami va tadbirlar majmuasi","Grafik fayl","Brauzer oynasi"],ans:1},
+  {q:"1C Enterprise da ma'lumotlar bazasi qayerda saqlanadi?",opts:["Microsoft Word faylida","Serverda yoki fayl rejimida","Rasm faylida","Brauzer keshida"],ans:1},
+  {q:"1C Enterprise da ma'lumotnoma nima?",opts:["Buxgalteriya hisobi","Standart to'plamdagi referensiya ma'lumot","Fayl formati","Internet xizmati"],ans:1},
+  {q:"Hujjatlar 1C da nima uchun ishlatiladi?",opts:["Tizim sozlamalarini saqlash uchun","Ish jarayonlarini va operatsiyalarni qayd etish uchun","Grafik ishlash uchun","Foydalanuvchi interfeysini yaratish uchun"],ans:1},
+  {q:"1C da jamg'arma registri nimalarga xizmat qiladi?",opts:["Foydalanuvchi hisobi uchun","Zaxira nusxasini yaratish uchun","Moliyaviy hisob va resurslarni hisoblashi uchun","Rasm chizish uchun"],ans:2},
+  {q:"1C da oddiy hisobot nima?",opts:["Grafik chizmada ko'rsatiladigan ma'lumot","Oldindan belgilangan ma'lumotni chiqaruvchi hisobot","Foydalanuvchi sozlamasi","Internet sahifasi"],ans:1},
+  {q:"1C da maket nima?",opts:["Hujjatning vizual ko'rinishi va strukturasini belgilovchi shablon","Qurilmalar ro'yxati","Ma'lumotlar bazasi turi","Hisobot turi"],ans:0},
+  {q:"1C da shakillarni tahrirlash nima bilan bog'liq?",opts:["Foydalanuvchi rejimini sozlash","Hujjat yoki hisobot maketini o'zgartirish","Ma'lumot bazasini yaratish","Registrni tozalash"],ans:1},
+  {q:"Davriy ma'lumotlar registri qaysi maqsadga xizmat qiladi?",opts:["Matn faylini saqlash","Vaqt bo'yicha qiymatlarni saqlash","Grafik yaratish","Foydalanuvchi parolini o'zgartirish"],ans:1},
+  {q:"Ro'yxatlar 1C da nimani ifodalaydi?",opts:["Hujjatlar ro'yxatini","Tovarlar, xizmatlar, xodimlar kabi ichki ma'lumotlar to'plamini","Hisobot turi","Maketlarni"],ans:1},
+  {q:"Hujjatni bir nechta registr bo'yicha o'tkazish nimani anglatadi?",opts:["Hujjatni bir vaqtda bir nechta foydalanuvchiga yuborish","Hujjat asosida bir nechta registrlar bo'yicha yozuvlar hosil qilish","Hujjatni ko'chirish","Hujjatni o'chirish"],ans:1},
+  {q:"Aylanma jamg'arma registrlari nimalarga mos keladi?",opts:["Foydalanuvchi interfeysi komponentlariga","Resurslar aylanishi va zaxira hisobini","Grafik fayllarga","Hisobotlarni saqlashga"],ans:1},
+  {q:"Hisobotlar 1C da qanday ishlaydi?",opts:["Ma'lumotlarni tahlil qilish va chiqarish uchun","Fayllarni kompress qilish uchun","Dastur kodini tuzish uchun","Internetni tekshirish uchun"],ans:0},
+  {q:"1C da Xizmat ko'rsatish hujjati nimani anglatadi?",opts:["Avtomobil ta'mirlash servisining hujjati","Servis xizmatlari va xizmat ko'rsatish ishlarini yuklash uchun hujjat","Foydalanuvchi ichki xatoni","Hisobot yaratish"],ans:1},
+  {q:"1C da Xizmat ko'rsatish hujjatini optimallashtirish nima?",opts:["Yuklamalarni kamaytirish va tez ishlash uchun hujjat oqimini soddalashtirish","Hujjatni o'chirish","Grafik maketini o'zgartirish","Ma'lumotlarni siqish"],ans:0},
+  {q:"Xususiyatlar turlari rejasi hisobi 1C da nimalarni ifodalaydi?",opts:["Mahsulot xususiyatlarini hisoblash va variantlarni boshqarish","Foydalanuvchi huquqlarini ro'yxatga olish","Server sozlamalarini saqlash","Hisobot shablonini"],ans:0},
+  {q:"1C Enterprise da Axborot bazasini yaratish bosqichlari qaysilar?",opts:["Yangi baza yaratish, struktura belgilash, ma'lumotlarni import qilish","Faylni ochish, chizma chizish, eksport qilish","Maket yaratish, himoyalash, chop etish","Test yozish, kompilyatsiya, tarqatish"],ans:0},
+  {q:"1C ma'lumotlarni qaysi turdagi obyekt sifatida tashkil qiladi?",opts:["Massiv","Registr, hujjat, ma'lumotnoma","Matn stringi","Rasm obyekti"],ans:1},
+  {q:"Ma'lumotnoma sifatida nimani ishlatish mumkin?",opts:["Tovarlar, mijozlar, kassalar","Fayl manzili","Server xotirasi","Noaniq yozuv"],ans:0},
+  {q:"Hujjatlar qaysi elementlardan tashkil topadi?",opts:["Sarlavha, satrlar, imzo","Ro'yxat, tasvir, fayl","Atributlar, o'lcham, rang","Foydalanuvchi, parol, login"],ans:0},
+  {q:"1C da Nazariy ma'lumotlar nimani anglatadi?",opts:["Foydalanuvchi huquqlari","Mantiqiy qoidalar va tushunchalar bo'yicha ma'lumot","Grafik elementlar","Internet sozlamalari"],ans:1},
+  {q:"Jamg'arma registrlarida qaysi ish bajariladi?",opts:["Moliyaviy resurslar va miqdorlarni hisoblash","Kichik grafika yaratish","Faylni zaxiralash","Internet so'rovlarini yuborish"],ans:0},
+  {q:"Oddiy hisobotda qanday ma'lumotlar ko'rsatiladi?",opts:["Strukturaviy va statistik ma'lumotlar","Fayl ma'lumotlari","Rasm pikseli","Hujjat metadata"],ans:0},
+  {q:"Maketlar 1C da nimani belgilaydi?",opts:["Hujjat va hisobot ko'rinishini","Tizim foydalanuvchisini","Server manzilini","Internet linkini"],ans:0},
+  {q:"Shakillarni tahrirlash qachon kerak bo'ladi?",opts:["Hisobot ko'rinishini moslashtirishda","Ma'lumotlar bazasini ishlatishda","Foydalanuvchi loginini o'zgartirishda","Serverni ishga tushirishda"],ans:0},
+  {q:"Davriy ma'lumotlar registri eng ko'p qaysi ma'lumotlar uchun ishlatiladi?",opts:["Inventarizatsiya, narx o'zgarishlari, holatlar bo'yicha","Rasm fayllar","Parol saqlash","Brauzer tarix"],ans:0},
+  {q:"Ro'yxatlar uchun to'g'ri ta'rifni tanlang.",opts:["Cheksiz matn bloklari","Tizimga oid ob'ektlar to'plami","Hujjatga bog'liq fayl","Xabar uzatish protokoli"],ans:1},
+  {q:"Hujjatni registr bo'yicha o'tkazish qanday natija beradi?",opts:["Hujjatga yangi yozuvlar keladi","Hujjat yo'qoladi","Fayl o'chadi","Server restart bo'ladi"],ans:0},
+  {q:"Aylanma jamg'arma registrlari asosida nima hisoblanadi?",opts:["Soddalashtirilgan tovar aylanishi","Og'irlik rejimi","Grafik piksellar","Fayl formatlari"],ans:0},
+  {q:"Hisobotlarning asosiy vazifasi nima?",opts:["Foydalanuvchi parolini saqlash","Ma'lumotlar tahlili va chiqarilishi","Maket yaratish","Serverga kirish"],ans:1},
+  {q:"Xizmat ko'rsatish hujjati qaysi jarayonni belgilaydi?",opts:["Marketing kampaniyasini","Xizmat ishlari va kafolatni","Tizim xavfsizligini","Ma'lumotlarni zaxiralashni"],ans:1},
+  {q:"Optimallashtirish nima uchun muhim?",opts:["Fayl hajmini oshirish uchun","Ish jarayonini tezlashtirish va xatoliklarni kamaytirish uchun","Grafik hajmini oshirish uchun","Foydalanuvchi izohlarini ko'paytirish uchun"],ans:1},
+  {q:"Xususiyatlar turlari rejasi hisobi qaysi tizimda bo'ladi?",opts:["Hisob-kitob bo'limlarida","Mahsulot variantlari rejalashtirilgan ma'lumotlarda","Tizim fayl konfiguratsiyasida","Brauzer xabarnomasida"],ans:1},
+  {q:"1C'da Axborot bazasi yaratishda qaysi element muhim?",opts:["Qurilmalar drayveri","Struktura va shablon","Rasm chizish","Brauzer tuzilishi"],ans:1},
+  {q:"Ma'lumotnomalar qaysi maqsadga xizmat qiladi?",opts:["Tizim sozlamalarini saqlash","Standart ma'lumotlarni boshqarish va tanlash","Grafik yaratish","Hujjat import qilish"],ans:1},
+  {q:"Hujjatlar qaysi turi 1C da mavjud?",opts:["Rezident va norezident","Dastur, raport, yangilik","Hisob, tovar, xizmat","Qisqa, o'rta, uzoq"],ans:2},
+  {q:"Nazariy ma'lumotlar 1C da nimani anglatadi?",opts:["Ish jarayonining matematik modeli","Mijoz fikri","Server holati","Tizim so'rovi"],ans:0},
+  {q:"Jamg'arma registrini tanlang.",opts:["Hisob-kitobning saqlanishi","Moliyaviy resurslar va ularning harakati","Fayl zaxirasi","Tizim zahirasi"],ans:1},
+  {q:"Oddiy hisobot qanday ko'rsatiladi?",opts:["Hujjat matni sifatida","Jadval va to'plam tarzida","Portfel diagrammasi","E-mail xabarnoma"],ans:1},
+  {q:"Maketlarni tahrirlashda nima o'zgartiriladi?",opts:["Ma'lumotlar bazasi jadvalini","Hujjat yoki hisobot ko'rinishi va standart bloki","Foydalanuvchi autentifikatsiyasini","Serverni qayta ishga tushirishni"],ans:1},
+  {q:"Davriy ma'lumotlar registri nimani saqlaydi?",opts:["Fayllarni","Vaqt bo'yicha o'zgaradigan ma'lumotlarni","Grafik parametrlarini","Parol tarixi"],ans:1},
+  {q:"Ro'yxatlar nima uchun mos keladi?",opts:["Grafik tahrirlash uchun","Modeldagi kriteriyalar ro'yxatini saqlash uchun","Internet so'rovlarini bajarish uchun","Faylni bosib chiqarish uchun"],ans:1},
+  {q:"Hujjatni registrlar bo'yicha o'tkazish qachon kerak?",opts:["Yangi hisobot yaratishda","Operatsion yozuvlar hosil qilishda","Fayl eksportida","Tizimni yangilashda"],ans:1},
+  {q:"Aylanma jamg'arma registrlari qaysi yo'nalishda ishlaydi?",opts:["Statik hisobot uchun","Aylanish va qayta hisob uchun","Grafik interaktivlik uchun","Server xavfsizligi uchun"],ans:1},
+  {q:"Hisobotlarning asosiy vazifasi nima? (2)",opts:["Foydalanuvchi parolini saqlash","Ma'lumotlar tahlili va chiqarilishi","Maket yaratish","Serverga kirish"],ans:1},
+  {q:"Xizmat ko'rsatish hujjati qaysi jarayonni belgilaydi? (2)",opts:["Marketing kampaniyasini","Xizmat ishlari va kafolatni","Tizim xavfsizligini","Ma'lumotlarni zaxiralashni"],ans:1},
+  {q:"Optimallashtirish nima uchun muhim? (2)",opts:["Fayl hajmini oshirish uchun","Ish jarayonini tezlashtirish va xatoliklarni kamaytirish uchun","Grafik hajmini oshirish uchun","Foydalanuvchi izohlarini ko'paytirish uchun"],ans:1},
+  {q:"Xususiyatlar turlari rejasi hisobi qaysi tizimda bo'ladi? (2)",opts:["Hisob-kitob bo'limlarida","Mahsulot variantlari rejalashtirilgan ma'lumotlarda","Tizim fayl konfiguratsiyasida","Brauzer xabarnomasida"],ans:1},
+  {q:"Maketlar 1C da qaysi elementlarga ta'sir qiladi?",opts:["Hujjat yoki hisobot sahifasi ko'rinishi","Server yadro konfiguratsiyasi","Internet tezligi","Fayl ruxsatlari"],ans:0},
+  {q:"Shakllarni tahrirlash qaysi bosqichda sodir bo'ladi?",opts:["Hisobot yoki hujjatni sozlashda","Ma'lumotlar kiritishda","Serverni yoqishda","Internetga ulanishda"],ans:0},
+  {q:"Davriy ma'lumotlar registrlari qanday ma'lumotlar bilan ishlaydi?",opts:["Vaqt bo'yicha kirim-chiqimlar va statistikalar","Grafik fayllar bilan","Hujjat metadata bilan","Internet trafik bilan"],ans:0},
+  {q:"Ro'yxatlar va ma'lumotnomalar orasidagi farq nima?",opts:["Ro'yxatlar ko'proq ichki tizim ob'ektlari, ma'lumotnomalar referensiya ob'ektlar","Ular aynan bir xil","Ro'yxatlar faqat hisobotlar uchun","Ma'lumotnomalar faqat fayllar uchun"],ans:0},
+  {q:"Hujjatni bir nechta registr bo'yicha o'tkazish natijasida nima hosil bo'ladi?",opts:["Registrlar bo'yicha avto yozuvlar","Fayl o'chadi","Internet so'rovi yaratiladi","Grafik hosil bo'ladi"],ans:0},
+  {q:"Aylanma jamg'arma registrlarining yana bir nomi?",opts:["Qaytariladigan registrlar","Statik ma'lumotlar","Foydalanuvchi konfiguratsiyasi","Grafik kompozitsiyalar"],ans:0},
+  {q:"Hisobotlarni optimallashtirish nimalarni o'z ichiga oladi?",opts:["Keraksiz elementlarni kamaytirish va ma'lumotni tez chiqarish","Rasm o'lchamini oshirish","Foydalanuvchi parolini bekor qilish","Serverni yopish"],ans:0},
+  {q:"Xizmat ko'rsatish hujjatini qayta ishlash nimalarni kamaytiradi?",opts:["Ishlash vaqtini va xatoliklarni","Fayl hajmini","Rasm ranglarini","Tarmoq paketlarini"],ans:0},
+  {q:"Xususiyatlar turlari rejasi hisobi qaysi sohada qo'llaniladi?",opts:["Tovarlar va mahsulotlar kombinatsiyasi","Foydalanuvchi interfeysi dizayni","Server xavfsizligi","Grafik animatsiya"],ans:0},
+  {q:"1C dasturida axborot bazasini yaratishdan oldin nimalar tekshiriladi?",opts:["Server holati va nomi","Fayl hajmi","Rasm o'lchami","Internet aloqasi"],ans:0},
+  {q:"Ma'lumotnomalarni tuzishda qaysi mezon muhim?",opts:["Ma'lumotlarning yagona identifikatori","Fayl nomi","Server IP-manzili","Rasm formati"],ans:0},
+  {q:"Hujjatlar modullarini ko'pincha qayerda ishlatasiz?",opts:["Hisoblash va hujjatni ro'yxatga olishda","Grafik tahrirlashda","Internet manzilida","Fayl tizimida"],ans:0},
+  {q:"Nazariy ma'lumotlar hujjatlarda nimalarni o'z ichiga oladi?",opts:["Hisob-kitob formulalar va qoidalar","Rasm parametrlari","Fayl yo'li","Muloqot identifikatori"],ans:0},
+  {q:"Jamg'arma registrlari nimani aks ettiradi?",opts:["Moliyaviy holat va operatsional harakatlar","Grafik ranglarini","Foydalanuvchi sozlamalarini","Internet trafikni"],ans:0},
+  {q:"Oddiy hisobot qachon ishlatiladi?",opts:["Sodda jadval tarzida ma'lumotlarni chiqarishda","Rasm chizishda","Serverda ma'lumotni eksport qilishda","Foydalanuvchini autentifikatsiya qilishda"],ans:0},
+  {q:"Maketlar 1C da qaysi elementlarga ta'sir qiladi? (2)",opts:["Hujjat yoki hisobot sahifasi ko'rinishi","Server yadro konfiguratsiyasi","Internet tezligi","Fayl ruxsatlari"],ans:0},
+  {q:"Shakllarni tahrirlash qaysi bosqichda sodir bo'ladi? (2)",opts:["Hisobot yoki hujjatni sozlashda","Ma'lumotlar kiritishda","Serverni yoqishda","Internetga ulanishda"],ans:0},
+  {q:"Davriy ma'lumotlar registrlari qanday ma'lumotlar bilan ishlaydi? (2)",opts:["Vaqt bo'yicha kirim-chiqimlar va statistikalar","Grafik fayllar bilan","Hujjat metadata bilan","Internet trafik bilan"],ans:0},
+  {q:"Ro'yxatlar va ma'lumotnomalar orasidagi farq nima? (2)",opts:["Ro'yxatlar ko'proq ichki tizim ob'ektlari, ma'lumotnomalar referensiya ob'ektlar","Ular aynan bir xil","Ro'yxatlar faqat hisobotlar uchun","Ma'lumotnomalar faqat fayllar uchun"],ans:0},
+  {q:"Hujjatni bir nechta registr bo'yicha o'tkazish natijasida nima hosil bo'ladi? (2)",opts:["Registrlar bo'yicha avto yozuvlar","Fayl o'chadi","Internet so'rovi yaratiladi","Grafik hosil bo'ladi"],ans:0},
+  {q:"Aylanma jamg'arma registrlarining yana bir nomi? (2)",opts:["Qaytariladigan registrlar","Statik ma'lumotlar","Foydalanuvchi konfiguratsiyasi","Grafik kompozitsiyalar"],ans:0},
+  {q:"1C da Status Bar qaysi ma'lumotlarni ko'rsatadi?",opts:["Foydalanuvchi nomi va vaqt","Faqat hisobotlar","Konfiguratsiya sozlamalari","Grafik fayllar"],ans:0},
+  {q:"Status Bar da qaysi element ko'rinadi?",opts:["User Name","File Menu","Configuration Window","Report Generator"],ans:0},
+  {q:"1C ning Status Bar i qayerda joylashgan?",opts:["Quyi panelda","Yuqori menyuda","Navigatsiya panelida","Hisobot oynasida"],ans:0},
+  {q:"Status Bar da Date/Time qanday ko'rsatiladi?",opts:["Joriy sana va vaqt","Faqat sana","Faqat vaqt","Kun tartibi"],ans:0},
+  {q:"1C da Status Bar ning asosiy vazifasi nima?",opts:["Tizim holatini ko'rsatish","Hujjat yaratish","Ma'lumot import qilish","Grafik tahrirlash"],ans:0},
+  {q:"Status Bar da qaysi ma'lumot foydalanuvchi uchun muhim?",opts:["User Name va Date/Time","Server IP","Fayl hajmi","Internet tezligi"],ans:0},
+  {q:"1C ning Status Bar i qaysi operatsiyalarda yordam beradi?",opts:["Tizim monitoringida","Dastur yozishda","Fayl saqlashda","Grafik yaratishda"],ans:0},
+  {q:"Status Bar da Progress Indicator nima uchun ishlatiladi?",opts:["Uzun operatsiyalarning holatini ko'rsatish","Foydalanuvchi nomini o'zgartirish","Vaqtni sozlash","Hisobot chiqarish"],ans:0},
+  {q:"1C da Status Bar ning Progress Indicator i qayerda ko'rinadi?",opts:["Quyi panelda","Yuqori panelda","O'ng panelda","Chap panelda"],ans:0},
+  {q:"Status Bar da qaysi tugma mavjud?",opts:["Ba'zi hollarda yordam tugmasi","Saqlash tugmasi","O'chirish tugmasi","Yangi tugmasi"],ans:0},
+  {q:"1C ning Status Bar i qaysi ma'lumotlarni o'z ichiga olmaydi?",opts:["Foydalanuvchi paroli","Foydalanuvchi nomi","Joriy vaqt","Tizim holati"],ans:0},
+  {q:"Status Bar da Database Name qanday ko'rsatiladi?",opts:["Baza nomi sifatida","Faqat raqam bilan","Grafik bilan","Rang bilan"],ans:0},
+  {q:"1C da Status Bar ning Database Name elementi nima uchun kerak?",opts:["Qaysi bazada ishlashni aniqlash","Fayl nomini o'zgartirish","Hisobot yaratish","Konfiguratsiya o'zgartirish"],ans:0},
+  {q:"Status Bar da Configuration Version qanday ko'rsatiladi?",opts:["Versiya raqami bilan","Faqat sana bilan","Rasm bilan","Tugma bilan"],ans:0},
+  {q:"1C ning Status Bar i qaysi foydalanuvchilarga ko'rinadi?",opts:["Barcha foydalanuvchilarga","Faqat administratorlarga","Faqat mehmonlarga","Faqat dasturchilarga"],ans:0},
+  {q:"Status Bar da qaysi element tizim xabarlari uchun ishlatiladi?",opts:["Status Messages","File Menu","Navigation Panel","Report Window"],ans:0},
+  {q:"1C da Status Bar ning Status Messages elementi nima ko'rsatadi?",opts:["Tizim xabarlari va ogohlantirishlar","Foydalanuvchi ro'yxati","Hisobot natijalari","Konfiguratsiya o'zgarishlari"],ans:0},
+  {q:"Status Bar da Lock Indicator nima anglatadi?",opts:["Baza qulflanganligini ko'rsatadi","Fayl saqlangan","Hisobot tugagan","Konfiguratsiya yuklangan"],ans:0},
+  {q:"1C ning Status Bar i qaysi rangda bo'lishi mumkin?",opts:["Turli ranglarda, holatga qarab","Faqat qizil","Faqat yashil","Faqat ko'k"],ans:0},
+  {q:"Status Bar da qaysi ma'lumot konfiguratsiya bilan bog'liq?",opts:["Configuration Version","User Password","File Size","Internet Connection"],ans:0},
+  {q:"1C da Status Bar ning Lock Indicator i qachon ko'rinadi?",opts:["Baza qulflangan paytda","Har doim","Faqat administrator kirganda","Hisobot ishga tushganda"],ans:0},
+  {q:"Status Bar da Date/Time elementi qaysi formatda bo'ladi?",opts:["Standart sana/vaqt formatida","Faqat raqamlar bilan","Harflar bilan","Rasm bilan"],ans:0},
+  {q:"1C ning Status Bar i qaysi operatsiyalardan keyin o'zgaradi?",opts:["Login va logout dan keyin","Fayl ochganda","Grafik chizganda","Hisobot bosganda"],ans:0},
+  {q:"Status Bar da qaysi element foydalanuvchi huquqlarini ko'rsatadi?",opts:["User Name","File Path","Report Name","Configuration Name"],ans:0},
+  {q:"1C da Status Bar ning asosiy komponentlari qaysilar?",opts:["User Name, Date/Time, Database Name","File Menu, Edit Menu","Navigation Panel, Work Area","Report Window, Print Dialog"],ans:0},
+];
+
+const SECTIONS = [
+  {label:"1-Bo'lim",range:[0,19],  desc:"1–20-savollar: 1C asoslari",      emoji:"📘"},
+  {label:"2-Bo'lim",range:[20,39], desc:"21–40-savollar: Ob'ektlar",        emoji:"📗"},
+  {label:"3-Bo'lim",range:[40,59], desc:"41–60-savollar: Registrlar",       emoji:"📙"},
+  {label:"4-Bo'lim",range:[60,79], desc:"61–80-savollar: Qo'llanma",        emoji:"📕"},
+  {label:"5-Bo'lim",range:[80,99], desc:"81–100-savollar: Status Bar",      emoji:"📓"},
+  {label:"Umumiy",  range:[0,99],  desc:"Barcha 100 ta savol (random)",     emoji:"🎯", all:true},
+];
+
+// State
+let currentSection = null;
+let questions = [];
+let current = 0;
+let answered = false;
+let results = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+// Build home
+function buildHome() {
+  const grid = document.getElementById('sectionsGrid');
+  grid.innerHTML = '';
+  SECTIONS.forEach((s,i) => {
+    const card = document.createElement('div');
+    card.className = 'section-card' + (s.all ? ' all-card' : '');
+    card.innerHTML = `
+      <div class="card-num">${s.emoji} ${s.label}</div>
+      <div class="card-title">${s.desc}</div>
+      <div class="card-desc">${s.all ? 'Barcha bo\'limlardan 100 ta savol' : '20 ta savol, random tartibda'}</div>
+      <div class="card-arrow">→</div>
+    `;
+    card.onclick = () => startQuiz(i);
+    grid.appendChild(card);
+  });
+}
+
+function startQuiz(sectionIdx) {
+  currentSection = SECTIONS[sectionIdx];
+  const [a,b] = currentSection.range;
+  const pool = ALL_QUESTIONS.slice(a, b+1);
+  questions = shuffle(pool);
+  current = 0; results = [];
+  document.getElementById('quizSectionName').textContent = currentSection.label + ' — ' + currentSection.desc;
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('quiz').classList.add('active');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+  const total = questions.length;
+  document.getElementById('qNumber').textContent = `Savol ${current+1} / ${total}`;
+  document.getElementById('quizCounter').textContent = `${current+1} ta ko'rildi, ${total - current - 1} ta qoldi`;
+  document.getElementById('progressFill').style.width = ((current/total)*100) + '%';
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('nextBtn').classList.remove('visible');
+  const keys = ['A','B','C','D'];
+  const wrap = document.getElementById('optionsWrap');
+  wrap.innerHTML = '';
+  q.opts.forEach((opt,i) => {
+    const el = document.createElement('div');
+    el.className = 'option';
+    el.innerHTML = `<div class="opt-key">${keys[i]}</div><span>${opt}</span><span class="feedback-icon"></span>`;
+    el.onclick = () => selectAnswer(el, i);
+    wrap.appendChild(el);
+  });
+  // re-animate card
+  const card = document.getElementById('questionCard');
+  card.style.animation = 'none'; card.offsetHeight;
+  card.style.animation = 'fadeUp 0.4s ease both';
+}
+
+function selectAnswer(el, idx) {
+  if(answered) return;
+  answered = true;
+  const q = questions[current];
+  const opts = document.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('locked'));
+  if(idx === q.ans) {
+    el.classList.add('correct');
+    el.querySelector('.feedback-icon').textContent = '✓';
+    results.push({q:q.q, chosen:q.opts[idx], correct:q.opts[q.ans], ok:true});
+  } else {
+    el.classList.add('wrong');
+    el.querySelector('.feedback-icon').textContent = '✗';
+    opts[q.ans].classList.add('correct');
+    opts[q.ans].querySelector('.feedback-icon').textContent = '✓';
+    results.push({q:q.q, chosen:q.opts[idx], correct:q.opts[q.ans], ok:false});
+  }
+  document.getElementById('nextBtn').classList.add('visible');
+  const isLast = current === questions.length - 1;
+  document.getElementById('nextBtn').textContent = isLast ? 'Natijalarni ko\'rish →' : 'Keyingi savolga o\'tish →';
+}
+
+function nextQuestion() {
+  if(current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('result').classList.add('active');
+  const total = results.length;
+  const correct = results.filter(r=>r.ok).length;
+  const pct = Math.round((correct/total)*100);
+  let grade, gradeColor, msg;
+  if(pct < 60) {
+    grade = "⚠️ Tayyorgarlik kerak"; gradeColor="#f87171";
+    msg = "Natijangiz "+ pct +"%. Yaxshiroq tayyorlanishingiz kerak! Materiallarni qayta ko'rib chiqing va yana urinib ko'ring.";
+  } else if(pct <= 85) {
+    grade = "👍 Qoniqarli natija"; gradeColor="#fbbf24";
+    msg = "Natijangiz "+ pct +"%. Natijangiz qoniqarli! Lekin harakatdan to'xtamang — yana bir oz tayyorgarliqqa e'tibor bering!";
+  } else {
+    grade = "🏆 A'lo natija!"; gradeColor="#4ade80";
+    msg = "Natijangiz "+ pct +"%. Ajoyib! Siz bu materialni mukammal o'zlashtirgansiz. Shunday davom eting!";
+  }
+
+  // SVG circle
+  const r=58, circ=2*Math.PI*r;
+  const dashoff = circ - (pct/100)*circ;
+  const ringColor = pct<60?'#ef4444':pct<=85?'#f59e0b':'#22c55e';
+
+  const wrongList = results.filter(r=>!r.ok);
+  const correctList = results.filter(r=>r.ok);
+
+  const rc = document.getElementById('resultCard');
+  rc.innerHTML = `
+    <div class="result-top">
+      <div class="score-ring">
+        <svg viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="#1e2d47" stroke-width="10"/>
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="${ringColor}" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashoff}"
+            transform="rotate(-90 70 70)" style="transition:stroke-dashoffset 1s ease"/>
+        </svg>
+        <div class="score-ring-val" style="color:${ringColor}">${pct}%</div>
+        <div class="score-ring-label">natija</div>
+      </div>
+      <div class="result-grade" style="color:${gradeColor}">${grade}</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-stats">
+        <div class="stat-pill green">✓ To'g'ri: ${correct}</div>
+        <div class="stat-pill red">✗ Noto'g'ri: ${total-correct}</div>
+      </div>
+    </div>
+    <div class="result-divider"></div>
+    ${wrongList.length?`
+    <div class="result-section-title">NOTO'G'RI JAVOBLAR (${wrongList.length} ta)</div>
+    <div class="result-list">
+      ${wrongList.map((r,i)=>`
+        <div class="result-item fail">
+          <div class="result-item-icon">✗</div>
+          <div class="result-item-body">
+            <div class="result-item-q">${r.q}</div>
+            <div class="result-item-ans">Sizning javob: <b>${r.chosen}</b><br>To'g'ri javob: <b style="color:#4ade80">${r.correct}</b></div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="result-divider"></div>`:''}
+    <div class="result-section-title">TO'G'RI JAVOBLAR (${correctList.length} ta)</div>
+    <div class="result-list">
+      ${correctList.map((r)=>`
+        <div class="result-item ok">
+          <div class="result-item-icon">✓</div>
+          <div class="result-item-body">
+            <div class="result-item-q">${r.q}</div>
+            <div class="result-item-ans">Javob: <b>${r.correct}</b></div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <button class="retry-btn" onclick="goHome()">⟳ Bosh sahifaga qaytish</button>
+  `;
+}
+
+function goHome() {
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('home').style.display = 'flex';
+  window.scrollTo(0,0);
+}
+
+buildHome();
+</script>
+</body>
+</html>

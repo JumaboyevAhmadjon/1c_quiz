@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1C:Enterprise — Test topshirish</title>
+<title>1C:Enterprise — Mukammal Testlar</title>
 <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -35,7 +35,6 @@
     font-size: 14px;
     min-height: 100vh;
   }
-
   .app-window {
     max-width: 1100px;
     margin: 24px auto;
@@ -44,7 +43,6 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     overflow: hidden;
   }
-
   .title-bar {
     background: linear-gradient(180deg, #ffe070 0%, var(--yellow) 50%, var(--yellow-deep) 100%);
     border-bottom: 1px solid var(--yellow-deep);
@@ -79,7 +77,6 @@
     font-size: 11px; color: var(--gray-5);
   }
   .win-ctrl.close { background: #e8b8b8; }
-
   .menu-bar {
     background: linear-gradient(180deg, #fafafa 0%, #ececec 100%);
     border-bottom: 1px solid var(--gray-3);
@@ -93,7 +90,6 @@
   }
   .menu-item:hover { background: var(--yellow-soft); }
   .menu-item u { text-decoration: underline; }
-
   .toolbar {
     background: linear-gradient(180deg, #f4f4f4 0%, #e4e4e4 100%);
     border-bottom: 1px solid var(--gray-3);
@@ -113,12 +109,7 @@
   .tb-btn:active { background: var(--gray-2); }
   .tb-btn .icon { font-size: 14px; }
   .tb-sep { width: 1px; height: 22px; background: var(--gray-3); margin: 0 4px; }
-
-  .content {
-    padding: 18px 22px 28px;
-    background: var(--window-bg);
-  }
-
+  .content { padding: 18px 22px 28px; background: var(--window-bg); }
   .home-header {
     padding: 14px 16px;
     background: linear-gradient(135deg, #fffbe6 0%, #fff 100%);
@@ -133,7 +124,6 @@
   }
   .home-header p { color: var(--gray-5); font-size: 13px; }
   .home-header p b { color: var(--red); }
-
   .section-label {
     font-family: 'PT Sans Narrow', sans-serif;
     font-size: 13px; font-weight: 700;
@@ -143,7 +133,6 @@
     border-bottom: 1px solid var(--gray-3);
     letter-spacing: 0.5px;
   }
-
   .sections-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -178,7 +167,7 @@
     display: flex; align-items: center; justify-content: center;
     font-family: 'PT Sans Narrow', sans-serif;
     font-weight: 700; color: var(--black);
-    font-size: 18px; flex-shrink: 0;
+    font-size: 16px; flex-shrink: 0;
   }
   .all-card .card-icon { background: var(--red); color: #fff; border-color: var(--red-deep); }
   .card-body { flex: 1; min-width: 0; }
@@ -188,7 +177,6 @@
   }
   .card-desc { color: var(--gray-5); font-size: 12px; }
   .card-arrow { color: var(--gray-4); font-size: 16px; }
-
   .status-bar {
     background: linear-gradient(180deg, #ececec 0%, #d8d8d8 100%);
     border-top: 1px solid var(--gray-3);
@@ -208,9 +196,7 @@
     background: var(--green); border-radius: 50%;
     margin-right: 4px; vertical-align: middle;
   }
-
   #quizView, #resultView { display: none; }
-
   .quiz-tab-bar {
     display: flex;
     border-bottom: 1px solid var(--gray-3);
@@ -238,7 +224,6 @@
     margin-left: 4px;
   }
   .quiz-tab .tab-close:hover { color: var(--red); }
-
   .quiz-meta {
     display: flex; justify-content: space-between; align-items: center;
     background: var(--yellow-soft);
@@ -248,7 +233,6 @@
   }
   .quiz-meta-left b { color: var(--red); font-family: 'PT Sans Narrow', sans-serif; }
   .quiz-meta-right { color: var(--gray-5); font-size: 12px; }
-
   .progress-row {
     display: flex; align-items: center; gap: 10px;
     margin-bottom: 16px; font-size: 12px; color: var(--gray-5);
@@ -264,7 +248,6 @@
     background: linear-gradient(180deg, var(--yellow) 0%, var(--yellow-deep) 100%);
     transition: width 0.4s ease;
   }
-
   .question-panel {
     background: #fff;
     border: 1px solid var(--gray-3);
@@ -314,7 +297,6 @@
   }
   .opt-text { flex: 1; }
   .opt-feedback { font-weight: 700; font-size: 14px; }
-
   .option.correct {
     background: var(--green-bg) !important;
     border-color: var(--green) !important;
@@ -337,16 +319,36 @@
   }
   .option.wrong .opt-text { color: var(--red); font-weight: 700; text-decoration: line-through; }
   .option.locked { cursor: default; }
-
   .next-row {
     margin-top: 18px;
     padding-top: 14px;
     border-top: 1px solid var(--gray-3);
-    display: none;
-    justify-content: flex-end;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 8px;
   }
-  .next-row.visible { display: flex; }
+  .next-row .nav-left,
+  .next-row .nav-right { display: flex; gap: 8px; }
+  .btn-secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: var(--gray-2);
+  }
+  .btn-secondary:disabled:hover { background: var(--gray-2); }
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: linear-gradient(180deg, #f0e4b8 0%, #e8d89a 100%);
+  }
+  .btn-primary:disabled:hover {
+    background: linear-gradient(180deg, #f0e4b8 0%, #e8d89a 100%);
+  }
+  .answer-hint {
+    font-size: 12px;
+    color: var(--gray-4);
+    font-style: italic;
+  }
   .btn-primary {
     height: 32px; padding: 0 18px;
     background: linear-gradient(180deg, var(--yellow) 0%, var(--yellow-deep) 100%);
@@ -366,7 +368,6 @@
     font-family: inherit; font-size: 13px;
   }
   .btn-secondary:hover { background: linear-gradient(180deg, #f4f4f4, #d8d8d8); }
-
   .result-header {
     background: linear-gradient(180deg, #fffbe6, #fff);
     border: 1px solid var(--gray-3);
@@ -377,10 +378,7 @@
     align-items: center;
   }
   .score-block { flex-shrink: 0; position: relative; }
-  .score-circle {
-    width: 110px; height: 110px;
-    position: relative;
-  }
+  .score-circle { width: 110px; height: 110px; position: relative; }
   .score-circle svg { width: 100%; height: 100%; }
   .score-val {
     position: absolute; inset: 0;
@@ -393,7 +391,6 @@
     font-size: 10px; color: var(--gray-5);
     text-transform: uppercase; letter-spacing: 1px;
   }
-
   .result-body { flex: 1; }
   .result-grade {
     font-family: 'PT Sans Narrow', sans-serif;
@@ -401,10 +398,7 @@
     margin-bottom: 6px;
   }
   .result-msg { color: var(--text); font-size: 13.5px; line-height: 1.6; }
-  .result-stats {
-    display: flex; gap: 8px;
-    margin-top: 12px; flex-wrap: wrap;
-  }
+  .result-stats { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   .stat-chip {
     padding: 4px 12px;
     border: 1px solid; background: #fff;
@@ -413,7 +407,6 @@
   }
   .stat-chip.green { color: var(--green); border-color: var(--green); }
   .stat-chip.red { color: var(--red); border-color: var(--red); }
-
   .result-list-section {
     margin-bottom: 16px;
     background: #fff;
@@ -448,13 +441,11 @@
   .result-a { font-size: 12.5px; line-height: 1.6; }
   .result-a .chosen { color: var(--red); font-weight: 700; }
   .result-a .right { color: var(--green); font-weight: 700; }
-
   .result-actions {
     display: flex; gap: 8px; justify-content: flex-end;
     padding-top: 10px; border-top: 1px solid var(--gray-3);
     margin-top: 18px;
   }
-
   @media (max-width: 640px) {
     .app-window { margin: 0; border: none; }
     .toolbar, .menu-bar { overflow-x: auto; }
@@ -467,22 +458,19 @@
 </style>
 </head>
 <body>
-
 <div class="app-window">
-
   <div class="title-bar">
     <div class="logo-box">1C</div>
     <div class="title-bar-text">
-      1C:Enterprise — Test topshirish tizimi
+      1C:Enterprise — Mukammal Testlar tizimi
       <small>[Demo konfiguratsiya]</small>
     </div>
     <div class="window-controls">
-      <div class="win-ctrl">—</div>
-      <div class="win-ctrl">▢</div>
-      <div class="win-ctrl close">✕</div>
+      <div class="win-ctrl">&minus;</div>
+      <div class="win-ctrl">&#9633;</div>
+      <div class="win-ctrl close">&times;</div>
     </div>
   </div>
-
   <div class="menu-bar">
     <div class="menu-item"><u>F</u>ayl</div>
     <div class="menu-item"><u>T</u>ahrirlash</div>
@@ -493,33 +481,30 @@
     <div class="menu-item">Oyna</div>
     <div class="menu-item">Yordam</div>
   </div>
-
   <div class="toolbar">
-    <button class="tb-btn" onclick="goHome()"><span class="icon">⌂</span> Asosiy</button>
+    <button class="tb-btn" onclick="goHome()"><span class="icon">&#8962;</span> Asosiy</button>
     <div class="tb-sep"></div>
-    <button class="tb-btn"><span class="icon">📋</span> Ma'lumotnomalar</button>
-    <button class="tb-btn"><span class="icon">📄</span> Hujjatlar</button>
-    <button class="tb-btn"><span class="icon">📊</span> Hisobotlar</button>
+    <button class="tb-btn"><span class="icon">&#128203;</span> Ma'lumotnomalar</button>
+    <button class="tb-btn"><span class="icon">&#128196;</span> Hujjatlar</button>
+    <button class="tb-btn"><span class="icon">&#128202;</span> Hisobotlar</button>
     <div class="tb-sep"></div>
-    <button class="tb-btn" id="restartBtn" style="display:none" onclick="restartCurrent()"><span class="icon">⟳</span> Qayta boshlash</button>
+    <button class="tb-btn" id="restartBtn" style="display:none" onclick="restartCurrent()"><span class="icon">&#8635;</span> Qayta boshlash</button>
   </div>
-
   <div class="content" id="homeView">
     <div class="home-header">
-      <h1>1C:Enterprise — Yakuniy nazorat testi</h1>
-      <p>Jami <b>100 ta savol</b>. Bo'limni tanlang. Savollar va javob variantlari har safar tasodifiy tartibda chiqadi.</p>
+      <h1>1C:Enterprise — Mukammal Testlar to'plami</h1>
+      <p>Jami <b id="totalQCount">200 ta savol</b>. Bo'limni tanlang. Savollar va javob variantlari har safar tasodifiy tartibda chiqadi.</p>
     </div>
     <div class="section-label">Mavzuli bo'limlar</div>
     <div class="sections-grid" id="sectionsGrid"></div>
     <div class="section-label" style="margin-top:22px">To'liq test</div>
     <div class="sections-grid" id="allGrid"></div>
   </div>
-
   <div class="content" id="quizView">
     <div class="quiz-tab-bar">
       <div class="quiz-tab active">
-        <span>📝</span> <span id="quizTabName">Test</span>
-        <span class="tab-close" onclick="goHome()">✕</span>
+        <span>&#128221;</span> <span id="quizTabName">Test</span>
+        <span class="tab-close" onclick="goHome()">&times;</span>
       </div>
     </div>
     <div class="quiz-meta">
@@ -535,134 +520,259 @@
       <div class="q-text" id="qText"></div>
       <div class="options" id="optionsWrap"></div>
       <div class="next-row" id="nextRow">
-        <button class="btn-secondary" onclick="goHome()">Bekor qilish</button>
-        <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Keyingisi →</button>
+        <div class="nav-left">
+          <button class="btn-secondary" onclick="goHome()">Bekor qilish</button>
+          <button class="btn-secondary" id="prevBtn" onclick="prevQuestion()">&larr; Avvalgisi</button>
+        </div>
+        <div class="nav-right">
+          <span class="answer-hint" id="answerHint">Javob bering</span>
+          <button class="btn-primary" id="nextBtn" onclick="nextQuestion()">Keyingisi &rarr;</button>
+        </div>
       </div>
     </div>
   </div>
-
   <div class="content" id="resultView">
     <div id="resultContent"></div>
   </div>
-
   <div class="status-bar">
     <span><span class="status-dot"></span>Foydalanuvchi: Test ishtirokchisi</span>
-    <span id="sbSection">Bo'lim: —</span>
+    <span id="sbSection">Bo'lim: &mdash;</span>
     <span id="sbProgress">Holat: tayyor</span>
     <span id="sbTime"></span>
   </div>
-
 </div>
-
 <script>
 const ALL_QUESTIONS = [
-  {q:"1C Enterprise nima?",opts:["Moliya hisobi tizimi","Buxgalteriya va boshqaruv dasturi","Grafik dizayn dasturi","Veb-brauzer"],ans:1},
-  {q:"1C Enterprise ning asosiy foydasi nima?",opts:["Rasm chizish","Hisob-kitoblarni avtomatlashtirish","Fayllarni saqlash","Dastur yozish"],ans:1},
-  {q:"1C Enterprise dasturi qaysi sohalarda ishlatiladi?",opts:["Sanoat mashinasozlikda","Buxgalteriya, savdo va ombor boshqaruvida","O'yin ishlab chiqishda","Internet brauzerda"],ans:1},
-  {q:"1C Enterprise tizimida axborot bazasi nima?",opts:["Foydalanuvchi interfeysi","Ma'lumotlar to'plami va tadbirlar majmuasi","Grafik fayl","Brauzer oynasi"],ans:1},
-  {q:"1C Enterprise da ma'lumotlar bazasi qayerda saqlanadi?",opts:["Microsoft Word faylida","Serverda yoki fayl rejimida","Rasm faylida","Brauzer keshida"],ans:1},
-  {q:"1C Enterprise da ma'lumotnoma nima?",opts:["Buxgalteriya hisobi","Standart to'plamdagi referensiya ma'lumot","Fayl formati","Internet xizmati"],ans:1},
-  {q:"Hujjatlar 1C da nima uchun ishlatiladi?",opts:["Tizim sozlamalarini saqlash uchun","Ish jarayonlarini va operatsiyalarni qayd etish uchun","Grafik ishlash uchun","Foydalanuvchi interfeysini yaratish uchun"],ans:1},
-  {q:"1C da jamg'arma registri nimalarga xizmat qiladi?",opts:["Foydalanuvchi hisobi uchun","Zaxira nusxasini yaratish uchun","Moliyaviy hisob va resurslarni hisoblashi uchun","Rasm chizish uchun"],ans:2},
-  {q:"1C da oddiy hisobot nima?",opts:["Grafik chizmada ko'rsatiladigan ma'lumot","Oldindan belgilangan ma'lumotni chiqaruvchi hisobot","Foydalanuvchi sozlamasi","Internet sahifasi"],ans:1},
-  {q:"1C da maket nima?",opts:["Hujjatning vizual ko'rinishi va strukturasini belgilovchi shablon","Qurilmalar ro'yxati","Ma'lumotlar bazasi turi","Hisobot turi"],ans:0},
-  {q:"1C da shakillarni tahrirlash nima bilan bog'liq?",opts:["Foydalanuvchi rejimini sozlash","Hujjat yoki hisobot maketini o'zgartirish","Ma'lumot bazasini yaratish","Registrni tozalash"],ans:1},
-  {q:"Davriy ma'lumotlar registri qaysi maqsadga xizmat qiladi?",opts:["Matn faylini saqlash","Vaqt bo'yicha qiymatlarni saqlash","Grafik yaratish","Foydalanuvchi parolini o'zgartirish"],ans:1},
-  {q:"Ro'yxatlar 1C da nimani ifodalaydi?",opts:["Hujjatlar ro'yxatini","Tovarlar, xizmatlar, xodimlar kabi ichki ma'lumotlar to'plamini","Hisobot turi","Maketlarni"],ans:1},
-  {q:"Hujjatni bir nechta registr bo'yicha o'tkazish nimani anglatadi?",opts:["Hujjatni bir vaqtda bir nechta foydalanuvchiga yuborish","Hujjat asosida bir nechta registrlar bo'yicha yozuvlar hosil qilish","Hujjatni ko'chirish","Hujjatni o'chirish"],ans:1},
-  {q:"Aylanma jamg'arma registrlari nimalarga mos keladi?",opts:["Foydalanuvchi interfeysi komponentlariga","Resurslar aylanishi va zaxira hisobini","Grafik fayllarga","Hisobotlarni saqlashga"],ans:1},
-  {q:"Hisobotlar 1C da qanday ishlaydi?",opts:["Ma'lumotlarni tahlil qilish va chiqarish uchun","Fayllarni kompress qilish uchun","Dastur kodini tuzish uchun","Internetni tekshirish uchun"],ans:0},
-  {q:"1C da Xizmat ko'rsatish hujjati nimani anglatadi?",opts:["Avtomobil ta'mirlash servisining hujjati","Servis xizmatlari va xizmat ko'rsatish ishlarini yuklash uchun hujjat","Foydalanuvchi ichki xatoni","Hisobot yaratish"],ans:1},
-  {q:"1C da Xizmat ko'rsatish hujjatini optimallashtirish nima?",opts:["Yuklamalarni kamaytirish va tez ishlash uchun hujjat oqimini soddalashtirish","Hujjatni o'chirish","Grafik maketini o'zgartirish","Ma'lumotlarni siqish"],ans:0},
-  {q:"Xususiyatlar turlari rejasi hisobi 1C da nimalarni ifodalaydi?",opts:["Mahsulot xususiyatlarini hisoblash va variantlarni boshqarish","Foydalanuvchi huquqlarini ro'yxatga olish","Server sozlamalarini saqlash","Hisobot shablonini"],ans:0},
-  {q:"1C Enterprise da Axborot bazasini yaratish bosqichlari qaysilar?",opts:["Yangi baza yaratish, struktura belgilash, ma'lumotlarni import qilish","Faylni ochish, chizma chizish, eksport qilish","Maket yaratish, himoyalash, chop etish","Test yozish, kompilyatsiya, tarqatish"],ans:0},
-  {q:"1C ma'lumotlarni qaysi turdagi obyekt sifatida tashkil qiladi?",opts:["Massiv","Registr, hujjat, ma'lumotnoma","Matn stringi","Rasm obyekti"],ans:1},
-  {q:"Ma'lumotnoma sifatida nimani ishlatish mumkin?",opts:["Tovarlar, mijozlar, kassalar","Fayl manzili","Server xotirasi","Noaniq yozuv"],ans:0},
-  {q:"Hujjatlar qaysi elementlardan tashkil topadi?",opts:["Sarlavha, satrlar, imzo","Ro'yxat, tasvir, fayl","Atributlar, o'lcham, rang","Foydalanuvchi, parol, login"],ans:0},
-  {q:"1C da Nazariy ma'lumotlar nimani anglatadi?",opts:["Foydalanuvchi huquqlari","Mantiqiy qoidalar va tushunchalar bo'yicha ma'lumot","Grafik elementlar","Internet sozlamalari"],ans:1},
-  {q:"Jamg'arma registrlarida qaysi ish bajariladi?",opts:["Moliyaviy resurslar va miqdorlarni hisoblash","Kichik grafika yaratish","Faylni zaxiralash","Internet so'rovlarini yuborish"],ans:0},
-  {q:"Oddiy hisobotda qanday ma'lumotlar ko'rsatiladi?",opts:["Strukturaviy va statistik ma'lumotlar","Fayl ma'lumotlari","Rasm pikseli","Hujjat metadata"],ans:0},
-  {q:"Maketlar 1C da nimani belgilaydi?",opts:["Hujjat va hisobot ko'rinishini","Tizim foydalanuvchisini","Server manzilini","Internet linkini"],ans:0},
-  {q:"Shakillarni tahrirlash qachon kerak bo'ladi?",opts:["Hisobot ko'rinishini moslashtirishda","Ma'lumotlar bazasini ishlatishda","Foydalanuvchi loginini o'zgartirishda","Serverni ishga tushirishda"],ans:0},
-  {q:"Davriy ma'lumotlar registri eng ko'p qaysi ma'lumotlar uchun ishlatiladi?",opts:["Inventarizatsiya, narx o'zgarishlari, holatlar bo'yicha","Rasm fayllar","Parol saqlash","Brauzer tarix"],ans:0},
-  {q:"Ro'yxatlar uchun to'g'ri ta'rifni tanlang.",opts:["Cheksiz matn bloklari","Tizimga oid ob'ektlar to'plami","Hujjatga bog'liq fayl","Xabar uzatish protokoli"],ans:1},
-  {q:"Hujjatni registr bo'yicha o'tkazish qanday natija beradi?",opts:["Hujjatga yangi yozuvlar keladi","Hujjat yo'qoladi","Fayl o'chadi","Server restart bo'ladi"],ans:0},
-  {q:"Aylanma jamg'arma registrlari asosida nima hisoblanadi?",opts:["Soddalashtirilgan tovar aylanishi","Og'irlik rejimi","Grafik piksellar","Fayl formatlari"],ans:0},
-  {q:"Hisobotlarning asosiy vazifasi nima?",opts:["Foydalanuvchi parolini saqlash","Ma'lumotlar tahlili va chiqarilishi","Maket yaratish","Serverga kirish"],ans:1},
-  {q:"Xizmat ko'rsatish hujjati qaysi jarayonni belgilaydi?",opts:["Marketing kampaniyasini","Xizmat ishlari va kafolatni","Tizim xavfsizligini","Ma'lumotlarni zaxiralashni"],ans:1},
-  {q:"Optimallashtirish nima uchun muhim?",opts:["Fayl hajmini oshirish uchun","Ish jarayonini tezlashtirish va xatoliklarni kamaytirish uchun","Grafik hajmini oshirish uchun","Foydalanuvchi izohlarini ko'paytirish uchun"],ans:1},
-  {q:"Xususiyatlar turlari rejasi hisobi qaysi tizimda bo'ladi?",opts:["Hisob-kitob bo'limlarida","Mahsulot variantlari rejalashtirilgan ma'lumotlarda","Tizim fayl konfiguratsiyasida","Brauzer xabarnomasida"],ans:1},
-  {q:"1C'da Axborot bazasi yaratishda qaysi element muhim?",opts:["Qurilmalar drayveri","Struktura va shablon","Rasm chizish","Brauzer tuzilishi"],ans:1},
-  {q:"Ma'lumotnomalar qaysi maqsadga xizmat qiladi?",opts:["Tizim sozlamalarini saqlash","Standart ma'lumotlarni boshqarish va tanlash","Grafik yaratish","Hujjat import qilish"],ans:1},
-  {q:"Hujjatlar qaysi turi 1C da mavjud?",opts:["Rezident va norezident","Dastur, raport, yangilik","Hisob, tovar, xizmat","Qisqa, o'rta, uzoq"],ans:2},
-  {q:"Nazariy ma'lumotlar 1C da nimani anglatadi?",opts:["Ish jarayonining matematik modeli","Mijoz fikri","Server holati","Tizim so'rovi"],ans:0},
-  {q:"Jamg'arma registrini tanlang.",opts:["Hisob-kitobning saqlanishi","Moliyaviy resurslar va ularning harakati","Fayl zaxirasi","Tizim zahirasi"],ans:1},
-  {q:"Oddiy hisobot qanday ko'rsatiladi?",opts:["Hujjat matni sifatida","Jadval va to'plam tarzida","Portfel diagrammasi","E-mail xabarnoma"],ans:1},
-  {q:"Maketlarni tahrirlashda nima o'zgartiriladi?",opts:["Ma'lumotlar bazasi jadvalini","Hujjat yoki hisobot ko'rinishi va standart bloki","Foydalanuvchi autentifikatsiyasini","Serverni qayta ishga tushirishni"],ans:1},
-  {q:"Davriy ma'lumotlar registri nimani saqlaydi?",opts:["Fayllarni","Vaqt bo'yicha o'zgaradigan ma'lumotlarni","Grafik parametrlarini","Parol tarixi"],ans:1},
-  {q:"Ro'yxatlar nima uchun mos keladi?",opts:["Grafik tahrirlash uchun","Modeldagi kriteriyalar ro'yxatini saqlash uchun","Internet so'rovlarini bajarish uchun","Faylni bosib chiqarish uchun"],ans:1},
-  {q:"Hujjatni registrlar bo'yicha o'tkazish qachon kerak?",opts:["Yangi hisobot yaratishda","Operatsion yozuvlar hosil qilishda","Fayl eksportida","Tizimni yangilashda"],ans:1},
-  {q:"Aylanma jamg'arma registrlari qaysi yo'nalishda ishlaydi?",opts:["Statik hisobot uchun","Aylanish va qayta hisob uchun","Grafik interaktivlik uchun","Server xavfsizligi uchun"],ans:1},
-  {q:"Hisobotlarning asosiy vazifasi nima? (2)",opts:["Foydalanuvchi parolini saqlash","Ma'lumotlar tahlili va chiqarilishi","Maket yaratish","Serverga kirish"],ans:1},
-  {q:"Xizmat ko'rsatish hujjati qaysi jarayonni belgilaydi? (2)",opts:["Marketing kampaniyasini","Xizmat ishlari va kafolatni","Tizim xavfsizligini","Ma'lumotlarni zaxiralashni"],ans:1},
-  {q:"Optimallashtirish nima uchun muhim? (2)",opts:["Fayl hajmini oshirish uchun","Ish jarayonini tezlashtirish va xatoliklarni kamaytirish uchun","Grafik hajmini oshirish uchun","Foydalanuvchi izohlarini ko'paytirish uchun"],ans:1},
-  {q:"Xususiyatlar turlari rejasi hisobi qaysi tizimda bo'ladi? (2)",opts:["Hisob-kitob bo'limlarida","Mahsulot variantlari rejalashtirilgan ma'lumotlarda","Tizim fayl konfiguratsiyasida","Brauzer xabarnomasida"],ans:1},
-  {q:"Maketlar 1C da qaysi elementlarga ta'sir qiladi?",opts:["Hujjat yoki hisobot sahifasi ko'rinishi","Server yadro konfiguratsiyasi","Internet tezligi","Fayl ruxsatlari"],ans:0},
-  {q:"Shakllarni tahrirlash qaysi bosqichda sodir bo'ladi?",opts:["Hisobot yoki hujjatni sozlashda","Ma'lumotlar kiritishda","Serverni yoqishda","Internetga ulanishda"],ans:0},
-  {q:"Davriy ma'lumotlar registrlari qanday ma'lumotlar bilan ishlaydi?",opts:["Vaqt bo'yicha kirim-chiqimlar va statistikalar","Grafik fayllar bilan","Hujjat metadata bilan","Internet trafik bilan"],ans:0},
-  {q:"Ro'yxatlar va ma'lumotnomalar orasidagi farq nima?",opts:["Ro'yxatlar ko'proq ichki tizim ob'ektlari, ma'lumotnomalar referensiya ob'ektlar","Ular aynan bir xil","Ro'yxatlar faqat hisobotlar uchun","Ma'lumotnomalar faqat fayllar uchun"],ans:0},
-  {q:"Hujjatni bir nechta registr bo'yicha o'tkazish natijasida nima hosil bo'ladi?",opts:["Registrlar bo'yicha avto yozuvlar","Fayl o'chadi","Internet so'rovi yaratiladi","Grafik hosil bo'ladi"],ans:0},
-  {q:"Aylanma jamg'arma registrlarining yana bir nomi?",opts:["Qaytariladigan registrlar","Statik ma'lumotlar","Foydalanuvchi konfiguratsiyasi","Grafik kompozitsiyalar"],ans:0},
-  {q:"Hisobotlarni optimallashtirish nimalarni o'z ichiga oladi?",opts:["Keraksiz elementlarni kamaytirish va ma'lumotni tez chiqarish","Rasm o'lchamini oshirish","Foydalanuvchi parolini bekor qilish","Serverni yopish"],ans:0},
-  {q:"Xizmat ko'rsatish hujjatini qayta ishlash nimalarni kamaytiradi?",opts:["Ishlash vaqtini va xatoliklarni","Fayl hajmini","Rasm ranglarini","Tarmoq paketlarini"],ans:0},
-  {q:"Xususiyatlar turlari rejasi hisobi qaysi sohada qo'llaniladi?",opts:["Tovarlar va mahsulotlar kombinatsiyasi","Foydalanuvchi interfeysi dizayni","Server xavfsizligi","Grafik animatsiya"],ans:0},
-  {q:"1C dasturida axborot bazasini yaratishdan oldin nimalar tekshiriladi?",opts:["Server holati va nomi","Fayl hajmi","Rasm o'lchami","Internet aloqasi"],ans:0},
-  {q:"Ma'lumotnomalarni tuzishda qaysi mezon muhim?",opts:["Ma'lumotlarning yagona identifikatori","Fayl nomi","Server IP-manzili","Rasm formati"],ans:0},
-  {q:"Hujjatlar modullarini ko'pincha qayerda ishlatasiz?",opts:["Hisoblash va hujjatni ro'yxatga olishda","Grafik tahrirlashda","Internet manzilida","Fayl tizimida"],ans:0},
-  {q:"Nazariy ma'lumotlar hujjatlarda nimalarni o'z ichiga oladi?",opts:["Hisob-kitob formulalar va qoidalar","Rasm parametrlari","Fayl yo'li","Muloqot identifikatori"],ans:0},
-  {q:"Jamg'arma registrlari nimani aks ettiradi?",opts:["Moliyaviy holat va operatsional harakatlar","Grafik ranglarini","Foydalanuvchi sozlamalarini","Internet trafikni"],ans:0},
-  {q:"Oddiy hisobot qachon ishlatiladi?",opts:["Sodda jadval tarzida ma'lumotlarni chiqarishda","Rasm chizishda","Serverda ma'lumotni eksport qilishda","Foydalanuvchini autentifikatsiya qilishda"],ans:0},
-  {q:"Maketlar 1C da qaysi elementlarga ta'sir qiladi? (2)",opts:["Hujjat yoki hisobot sahifasi ko'rinishi","Server yadro konfiguratsiyasi","Internet tezligi","Fayl ruxsatlari"],ans:0},
-  {q:"Shakllarni tahrirlash qaysi bosqichda sodir bo'ladi? (2)",opts:["Hisobot yoki hujjatni sozlashda","Ma'lumotlar kiritishda","Serverni yoqishda","Internetga ulanishda"],ans:0},
-  {q:"Davriy ma'lumotlar registrlari qanday ma'lumotlar bilan ishlaydi? (2)",opts:["Vaqt bo'yicha kirim-chiqimlar va statistikalar","Grafik fayllar bilan","Hujjat metadata bilan","Internet trafik bilan"],ans:0},
-  {q:"Ro'yxatlar va ma'lumotnomalar orasidagi farq nima? (2)",opts:["Ro'yxatlar ko'proq ichki tizim ob'ektlari, ma'lumotnomalar referensiya ob'ektlar","Ular aynan bir xil","Ro'yxatlar faqat hisobotlar uchun","Ma'lumotnomalar faqat fayllar uchun"],ans:0},
-  {q:"Hujjatni bir nechta registr bo'yicha o'tkazish natijasida nima hosil bo'ladi? (2)",opts:["Registrlar bo'yicha avto yozuvlar","Fayl o'chadi","Internet so'rovi yaratiladi","Grafik hosil bo'ladi"],ans:0},
-  {q:"Aylanma jamg'arma registrlarining yana bir nomi? (2)",opts:["Qaytariladigan registrlar","Statik ma'lumotlar","Foydalanuvchi konfiguratsiyasi","Grafik kompozitsiyalar"],ans:0},
-  {q:"1C da Status Bar qaysi ma'lumotlarni ko'rsatadi?",opts:["Foydalanuvchi nomi va vaqt","Faqat hisobotlar","Konfiguratsiya sozlamalari","Grafik fayllar"],ans:0},
-  {q:"Status Bar da qaysi element ko'rinadi?",opts:["User Name","File Menu","Configuration Window","Report Generator"],ans:0},
-  {q:"1C ning Status Bar i qayerda joylashgan?",opts:["Quyi panelda","Yuqori menyuda","Navigatsiya panelida","Hisobot oynasida"],ans:0},
-  {q:"Status Bar da Date/Time qanday ko'rsatiladi?",opts:["Joriy sana va vaqt","Faqat sana","Faqat vaqt","Kun tartibi"],ans:0},
-  {q:"1C da Status Bar ning asosiy vazifasi nima?",opts:["Tizim holatini ko'rsatish","Hujjat yaratish","Ma'lumot import qilish","Grafik tahrirlash"],ans:0},
-  {q:"Status Bar da qaysi ma'lumot foydalanuvchi uchun muhim?",opts:["User Name va Date/Time","Server IP","Fayl hajmi","Internet tezligi"],ans:0},
-  {q:"1C ning Status Bar i qaysi operatsiyalarda yordam beradi?",opts:["Tizim monitoringida","Dastur yozishda","Fayl saqlashda","Grafik yaratishda"],ans:0},
-  {q:"Status Bar da Progress Indicator nima uchun ishlatiladi?",opts:["Uzun operatsiyalarning holatini ko'rsatish","Foydalanuvchi nomini o'zgartirish","Vaqtni sozlash","Hisobot chiqarish"],ans:0},
-  {q:"1C da Status Bar ning Progress Indicator i qayerda ko'rinadi?",opts:["Quyi panelda","Yuqori panelda","O'ng panelda","Chap panelda"],ans:0},
-  {q:"Status Bar da qaysi tugma mavjud?",opts:["Ba'zi hollarda yordam tugmasi","Saqlash tugmasi","O'chirish tugmasi","Yangi tugmasi"],ans:0},
-  {q:"1C ning Status Bar i qaysi ma'lumotlarni o'z ichiga olmaydi?",opts:["Foydalanuvchi paroli","Foydalanuvchi nomi","Joriy vaqt","Tizim holati"],ans:0},
-  {q:"Status Bar da Database Name qanday ko'rsatiladi?",opts:["Baza nomi sifatida","Faqat raqam bilan","Grafik bilan","Rang bilan"],ans:0},
-  {q:"1C da Status Bar ning Database Name elementi nima uchun kerak?",opts:["Qaysi bazada ishlashni aniqlash","Fayl nomini o'zgartirish","Hisobot yaratish","Konfiguratsiya o'zgartirish"],ans:0},
-  {q:"Status Bar da Configuration Version qanday ko'rsatiladi?",opts:["Versiya raqami bilan","Faqat sana bilan","Rasm bilan","Tugma bilan"],ans:0},
-  {q:"1C ning Status Bar i qaysi foydalanuvchilarga ko'rinadi?",opts:["Barcha foydalanuvchilarga","Faqat administratorlarga","Faqat mehmonlarga","Faqat dasturchilarga"],ans:0},
-  {q:"Status Bar da qaysi element tizim xabarlari uchun ishlatiladi?",opts:["Status Messages","File Menu","Navigation Panel","Report Window"],ans:0},
-  {q:"1C da Status Bar ning Status Messages elementi nima ko'rsatadi?",opts:["Tizim xabarlari va ogohlantirishlar","Foydalanuvchi ro'yxati","Hisobot natijalari","Konfiguratsiya o'zgarishlari"],ans:0},
-  {q:"Status Bar da Lock Indicator nima anglatadi?",opts:["Baza qulflanganligini ko'rsatadi","Fayl saqlangan","Hisobot tugagan","Konfiguratsiya yuklangan"],ans:0},
-  {q:"1C ning Status Bar i qaysi rangda bo'lishi mumkin?",opts:["Turli ranglarda, holatga qarab","Faqat qizil","Faqat yashil","Faqat ko'k"],ans:0},
-  {q:"Status Bar da qaysi ma'lumot konfiguratsiya bilan bog'liq?",opts:["Configuration Version","User Password","File Size","Internet Connection"],ans:0},
-  {q:"1C da Status Bar ning Lock Indicator i qachon ko'rinadi?",opts:["Baza qulflangan paytda","Har doim","Faqat administrator kirganda","Hisobot ishga tushganda"],ans:0},
-  {q:"Status Bar da Date/Time elementi qaysi formatda bo'ladi?",opts:["Standart sana/vaqt formatida","Faqat raqamlar bilan","Harflar bilan","Rasm bilan"],ans:0},
-  {q:"1C ning Status Bar i qaysi operatsiyalardan keyin o'zgaradi?",opts:["Login va logout dan keyin","Fayl ochganda","Grafik chizganda","Hisobot bosganda"],ans:0},
-  {q:"Status Bar da qaysi element foydalanuvchi huquqlarini ko'rsatadi?",opts:["User Name","File Path","Report Name","Configuration Name"],ans:0},
-  {q:"1C da Status Bar ning asosiy komponentlari qaysilar?",opts:["User Name, Date/Time, Database Name","File Menu, Edit Menu","Navigation Panel, Work Area","Report Window, Print Dialog"],ans:0},
+  {q:"1C Enterprise nima?",opts:["Moliya hisobi tizimini hisoblash","Buxgalteriya va boshqaruv dasturi","Veb-brauzer haqidagi axborot","Grafik dizayn dasturining korinishi"],ans:1},
+  {q:"1C Enterprise ning asosiy foydasi nima?",opts:["Hisob-kitob va ish jarayonlarini avtomatlashtirish","Grafik dizayn va rasm chizish ishlarini avtomatlashtirish","Oddiy fayllarni saqlash va ko‘rish","Dasturlash tillarida kod yozish"],ans:0},
+  {q:"1C Enterprise dasturi qaysi sohalarda ishlatiladi?",opts:["Buxgalteriya, savdo va ombor boshqaruvida","Sanoat texnikalarini ishlab chiqarishda","Internet saytlarini ko‘rish jarayonini yaratish","Kompyuter o‘yinlarini yaratish uchun"],ans:0},
+  {q:"1C Enterprise tizimida axborot bazasi nima?",opts:["Internet brauzerida ochilgan maxsus oyna","Ma’lumotlar va jarayonlar jamlanmasi","Kompyuterda saqlanadigan oddiy grafik fayl","Foydalanuchi uchun yaratilgan interfeys turi"],ans:1},
+  {q:"1C Enterprise da ma’lumotlar bazasi qayerda saqlanadi?",opts:["Server yoki maxsus fayl rejimida saqlanadi","Internet brauzerining vaqtinchalik xotirasida","Grafik va rasm fayllari papkasida joylashadi","Microsoft Word hujjati ko‘rinishida saqlanadi"],ans:0},
+  {q:"1C Enterprise da ma’lumotnoma nima?",opts:["Standart referensiya ma’lumotlari to‘plami","Korxonaning buxgalteriya hisob-kitob tizimi","Internet orqali ishlovchi maxsus xizmat turi","Kompyuterda ishlatiladigan fayl formati turi"],ans:0},
+  {q:"Hujjatlar 1C da nima uchun ishlatiladi?",opts:["Foydalanuvchi uchun oynalarni yaratish uchun","Operatsiya va ish jarayonlarini qayd etishda","Grafik tasvirlar bilan ishlash imkoniyatida","Dastur sozlamalarini saqlash vazifasida"],ans:1},
+  {q:"1C da jamg‘arma registri nimalarga xizmat qiladi?",opts:["Grafik va diagrammalarni chizish jarayonida","Foydalanuvchilar hisobini yuritish vazifasida","Zaxira nusxalarini avtomatik yaratish uchun","Moliyaviy va resurs hisoblarini yuritishda"],ans:3},
+  {q:"1C da oddiy hisobot nima?",opts:["Internet sahifasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi sozlamasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik chizmada ko'rsatiladigan ma'lumot","Oldindan belgilangan ma'lumotni chiqaruvchi hisobot"],ans:3},
+  {q:"1C da maket nima?",opts:["Ma'lumotlar bazasi turi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjatning vizual ko'rinishi va strukturasini belgilovchi shablon","Qurilmalar ro'yxati jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hisobot turi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da shakillarni tahrirlash nima bilan bog'liq?",opts:["Hujjat yoki hisobot maketini o'zgartirish","Registrni tozalash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumot bazasini yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi rejimini sozlash"],ans:0},
+  {q:"Davriy ma'lumotlar registri qaysi maqsadga xizmat qiladi?",opts:["Foydalanuvchi parolini o'zgartirish","Vaqt bo'yicha qiymatlarni saqlash","Matn faylini saqlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Ro'yxatlar 1C da nimani ifodalaydi?",opts:["Maketlarni jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tovarlar, xizmatlar, xodimlar kabi ichki ma'lumotlar to'plamini","Hisobot turi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjatlar ro'yxatini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Hujjatni bir nechta registr bo'yicha o'tkazish nimani anglatadi?",opts:["Hujjatni ko'chirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjatni o'chirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjat asosida bir nechta registrlar bo'yicha yozuvlar hosil qilish","Hujjatni bir vaqtda bir nechta foydalanuvchiga yuborish"],ans:2},
+  {q:"Aylanma jamg'arma registrlari nimalarga mos keladi?",opts:["Foydalanuvchi interfeysi komponentlariga","Hisobotlarni saqlashga jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik fayllarga jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Resurslar aylanishi va zaxira hisobini"],ans:3},
+  {q:"Hisobotlar 1C da qanday ishlaydi?",opts:["Ma'lumotlarni tahlil qilish va chiqarish uchun","Internetni tekshirish uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Dastur kodini tuzish uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayllarni kompress qilish uchun"],ans:0},
+  {q:"1C da Xizmat ko'rsatish hujjati nimani anglatadi?",opts:["Hisobot yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi ichki xatoni jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Avtomobil ta'mirlash servisining hujjati","Servis xizmatlari va xizmat ko'rsatish ishlarini yuklash uchun hujjat"],ans:3},
+  {q:"1C da Xizmat ko'rsatish hujjatini optimallashtirish nima?",opts:["Hujjatni o'chirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumotlarni siqish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik maketini o'zgartirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Yuklamalarni kamaytirish va tez ishlash uchun hujjat oqimini soddalashtirish"],ans:3},
+  {q:"Xususiyatlar turlari rejasi hisobi 1C da nimalarni ifodalaydi?",opts:["Hisobot shablonini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Server sozlamalarini saqlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Mahsulot xususiyatlarini hisoblash va variantlarni boshqarish","Foydalanuvchi huquqlarini ro'yxatga olish"],ans:2},
+  {q:"1C Enterprise da Axborot bazasini yaratish bosqichlari qaysilar?",opts:["Yangi baza yaratish, struktura belgilash, ma'lumotlarni import qilish","Maket yaratish, himoyalash, chop etish","Faylni ochish, chizma chizish, eksport, import qilish strukturasi va chop etish","Test yozish, kompilyatsiya, tarqatish"],ans:0},
+  {q:"1C ma'lumotlarni qaysi turdagi obyekt sifatida tashkil qiladi?",opts:["Registr, hujjat, ma'lumotnoma hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Rasm obyekti jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Matn stringi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Massiv jarayonlarini alohida vizual ko'rinishda va rasm obyekti jarayonini tizimli tahlil qilish"],ans:0},
+  {q:"Ma'lumotnoma sifatida nimani ishlatish mumkin?",opts:["Server xotirasi jarayonlarini va fayl manzili jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Noaniq yozuv jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tovarlar, mijozlar, kassalar hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Fayl manzili jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Hujjatlar qaysi elementlardan tashkil topadi?",opts:["Atributlar, o'lcham, rang jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ro'yxat, tasvir, fayl jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi, parol, login jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Sarlavha, satrlar, imzo hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash"],ans:3},
+  {q:"1C da Nazariy ma'lumotlar nimani anglatadi?",opts:["Internet sozlamalari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik elementlar jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Mantiqiy qoidalar va tushunchalar bo'yicha ma'lumot","Foydalanuvchi huquqlari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Jamg'arma registrlarida qaysi ish bajariladi?",opts:["Kichik grafika yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faylni zaxiralash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Moliyaviy resurslar va miqdorlarni hisoblash","Internet so'rovlarini yuborish"],ans:2},
+  {q:"Oddiy hisobotda qanday ma'lumotlar ko'rsatiladi?",opts:["Hujjat metadata jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl ma'lumotlari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Strukturaviy va statistik ma'lumotlar","Rasm pikseli jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Maketlar 1C da nimani belgilaydi?",opts:["Server manzilini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Internet linkini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjat va hisobot ko'rinishini","Tizim foydalanuvchisini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Shakillarni tahrirlash qachon kerak bo'ladi?",opts:["Ma'lumotlar bazasini ishlatishda","Serverni ishga tushirishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi loginini o'zgartirishda","Hisobot ko'rinishini moslashtirishda"],ans:3},
+  {q:"Davriy ma'lumotlar registri eng ko'p qaysi ma'lumotlar uchun ishlatiladi?",opts:["Parol saqlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Inventarizatsiya, narx o'zgarishlari, holatlar bo'yicha","Rasm fayllar jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Brauzer tarix jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Ro'yxatlar uchun to'g'ri ta'rifni tanlang.",opts:["Tizimga oid ob'ektlar to'plami","Hujjatga bog'liq fayl jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Cheksiz matn bloklari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Xabar uzatish protokoli jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"Hujjatni registr bo'yicha o'tkazish qanday natija beradi?",opts:["Fayl o'chadi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjatga yangi yozuvlar keladi","Hujjat yo'qoladi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Server restart bo'ladi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Aylanma jamg'arma registrlari asosida nima hisoblanadi?",opts:["Grafik piksellar jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl formatlari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Soddalashtirilgan tovar aylanishi","Og'irlik rejimi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Hisobotlarning asosiy vazifasi nima?",opts:["Serverga kirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi parolini saqlash","Ma'lumotlar tahlili va chiqarilishi","Maket yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Xizmat ko'rsatish hujjati qaysi jarayonni belgilaydi?",opts:["Tizim xavfsizligini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumotlarni zaxiralashni jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Xizmat ishlari va kafolatni hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Marketing kampaniyasini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Optimallashtirish nima uchun muhim?",opts:["Ish jarayonini tezlashtirish va xatoliklarni kamaytirish uchun","Fayl hajmini oshirish uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik hajmini oshirish uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi izohlarini ko'paytirish uchun"],ans:0},
+  {q:"Xususiyatlar turlari rejasi hisobi qaysi tizimda bo'ladi?",opts:["Tizim fayl konfiguratsiyasida jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Mahsulot variantlari rejalashtirilgan ma'lumotlarda","Hisob-kitob bo'limlarida jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Brauzer xabarnomasida jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C'da Axborot bazasi yaratishda qaysi element muhim?",opts:["Struktura va shablon hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Qurilmalar drayveri va brauzer tuzilishi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Rasm chizish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Brauzer tuzilishi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"Ma'lumotnomalar qaysi maqsadga xizmat qiladi?",opts:["Grafik yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tizim sozlamalarini saqlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjat import qilish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Standart ma'lumotlarni boshqarish va tanlash"],ans:3},
+  {q:"Hujjatlar qaysi turi 1C da mavjud?",opts:["Rezident va norezident jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hisob, tovar, xizmat hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Dastur, raport, yangilik jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Qisqa, o'rta, uzoq jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Nazariy ma'lumotlar 1C da nimani anglatadi?",opts:["Tizim so'rovi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ish jarayonining matematik modeli","Mijoz fikri jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Server holati jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Jamg'arma registrini tanlang.",opts:["Hisob-kitobning saqlanishi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl zaxirasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Moliyaviy resurslar va ularning harakati","Tizim zahirasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Oddiy hisobot qanday ko'rsatiladi?",opts:["E-mail xabarnoma jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Portfel diagrammasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Jadval va to'plam tarzida hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Hujjat matni sifatida va portfel diagrammasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Maketlarni tahrirlashda nima o'zgartiriladi?",opts:["Hujjat yoki hisobot ko'rinishi va standart bloki","Serverni qayta ishga tushirishni","Foydalanuvchi autentifikatsiyasini","Ma'lumotlar bazasi jadvalini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"Davriy ma'lumotlar registri nimani saqlaydi?",opts:["Fayllarni jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Parol tarixi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik parametrlarini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Vaqt bo'yicha o'zgaradigan ma'lumotlarni"],ans:3},
+  {q:"Ro'yxatlar nima uchun mos keladi?",opts:["Internet so'rovlarini bajarish uchun","Modeldagi kriteriyalar ro'yxatini saqlash uchun","Faylni bosib chiqarish uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik tahrirlash uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Hujjatni registrlar bo'yicha o'tkazish qachon kerak?",opts:["Operatsion yozuvlar hosil qilishda","Fayl eksportida jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Yangi hisobot yaratishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tizimni yangilashda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"Aylanma jamg'arma registrlari qaysi yo'nalishda ishlaydi?",opts:["Grafik interaktivlik uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Aylanish va qayta hisob uchun hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Server xavfsizligi uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Statik hisobot  va grafik interaktivlik uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Maketlar 1C da qaysi elementlarga ta'sir qiladi?",opts:["Server yadro konfiguratsiyasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Internet tezligi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl ruxsatlari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjat yoki hisobot sahifasi ko'rinishi"],ans:3},
+  {q:"Shakllarni tahrirlash qaysi bosqichda sodir bo'ladi?",opts:["Internetga ulanishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hisobot yoki hujjatni sozlashda","Serverni yoqishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumotlar kiritishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Davriy ma'lumotlar registrlari qanday ma'lumotlar bilan ishlaydi?",opts:["Internet trafik bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Vaqt bo'yicha kirim-chiqimlar va statistikalar","Hujjat metadata bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik fayllar bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Ro'yxatlar va ma'lumotnomalar orasidagi farq nima?",opts:["Ro'yxatlar faqat hisobotlar uchun","Ro'yxatlar ko'proq ichki tizim ob'ektlari, ma'lumotnomalar referensiya ob'ektlar","Ma'lumotnomalar faqat fayllar va ro'yxatlar faqat hisobotlar uchun","Ular aynan bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Hujjatni bir nechta registr bo'yicha o'tkazish natijasida nima hosil bo'ladi?",opts:["Internet so'rovi yaratiladi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl o'chadi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Registrlar bo'yicha avto yozuvlar","Grafik hosil bo'ladi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"Aylanma jamg'arma registrlarining yana bir nomi?",opts:["Foydalanuvchi konfiguratsiyasi hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Qaytariladigan registrlar hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Grafik kompozitsiyalar jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Statik ma'lumotlar jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Hisobotlarni optimallashtirish nimalarni o'z ichiga oliga?",opts:["Keraksiz elementlarni kamaytirish va ma'lumotni tez chiqarish","Serverni yopish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Rasm o'lchamini oshirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi parolini bekor qilish"],ans:0},
+  {q:"Xizmat ko'rsatish hujjatini qayta ishlash nimalarni kamaytiradi?",opts:["Ishlash vaqtini va xatoliklarni","Tarmoq paketlarini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl hajmini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Rasm ranglarini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"Xususiyatlar turlari rejasi hisobi qaysi sohada qo'llaniladi?",opts:["Foydalanuvchi interfeysi dizayni","Server xavfsizligi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tovarlar va mahsulotlar kombinatsiyasi","Grafik animatsiya jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"1C da Status Bar qaysi ma'lumotlarni ko'rsatadi?",opts:["Foydalanuvchi nomi va vaqt hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Grafik fayllar jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish va to'liq ta'minlash","Konfiguratsiya sozlamalari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizimdagi hisobotlar jarayonlarini va uning texnik parametrlarini sozlash"],ans:0},
+  {q:"Status Bar da qaysi element ko'rinadi?",opts:["Report Generator jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","File Menu jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Configuration Window jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","User Name hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash"],ans:3},
+  {q:"1C ning Status Bar i qayerda joylashgan?",opts:["Quyi panelda hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Hisobot oynasida jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Navigatsiya panelida jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Yuqori menyuda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"Status Bar da Date/Time qanday ko'rsatiladi?",opts:["Kun tartibi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizimdagi vaqt jarayonlarini va uning texnik parametrlarini sozlash","Joriy sana va vaqt hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tizimdagi sana jarayonlarini va uning texnik parametrlarini sozlash"],ans:2},
+  {q:"1C da Status Bar ning asosiy vazifasi nima?",opts:["Hujjat yaratish va ma'lumot import qilish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik tahrirlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumot import qilish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tizim holatini ko'rsatish hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash"],ans:3},
+  {q:"Status Bar da qaysi ma'lumot foydalanuvchi uchun muhim?",opts:["User Name va Date/Time hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Fayl hajmi va server xamda IP jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Server IP jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Internet tezligi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C ning Status Bar i qaysi operatsiyalarda yordam beradi?",opts:["Dastur yozishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tizim monitoringida hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Fayl saqlashda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik yaratishda va dastur yozishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Status Bar da Progress Indicator nima uchun ishlatiladi?",opts:["Vaqtni sozlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Uzun operatsiyalarning holatini ko'rsatish","Hisobot chiqarish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi nomini o'zgartirish"],ans:1},
+  {q:"1C da Status Bar ning Progress Indicator i qayerda ko'rinadi?",opts:["Yuqori panelda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Quyi panelda hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","O'ng panelda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Chap panelda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Status Bar da qaysi tugma mavjud?",opts:["Saqlash tugmasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Yangi tugmasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","O'chirish tugmasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilishni ta’minlash","Ba'zi hollarda yordam tugmasi hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash"],ans:3},
+  {q:"1C ning Status Bar i qaysi ma'lumotlarni o'z ichiga olmaydi?",opts:["Joriy vaqt jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi nomi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tizim holati va joriy vaqt jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi paroli hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash"],ans:3},
+  {q:"Status Bar da Database Name qanday ko'rsatiladi?",opts:["Baza nomi sifatida hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tizimdagi raqam bilan jarayonlarini va uning texnik parametrlarini sozlash","Grafik bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Rang bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da Status Bar ning Database Name elementi nima uchun kerak?",opts:["Qaysi bazada ishlashni aniqlash","Hisobot yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Konfiguratsiya o'zgartirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl nomini o'zgartirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"Status Bar da Configuration Version qanday ko'rsatiladi?",opts:["Tugma bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Versiya raqami bilan hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tizimdagi sana bilan jarayonlarini va uning texnik parametrlarini sozlash","Rasm bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C ning Status Bar i qaysi foydalanuvchilarga ko'rinadi?",opts:["Faqatgina tizimdagi mehmonlarga jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi dasturchilarga jarayonlarini va uning texnik parametrlarini sozlash","Barcha foydalanuvchilarga hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tizimdagi administratorlarga jarayonlarini va uning texnik parametrlarini sozlash"],ans:2},
+  {q:"Status Bar da qaysi element tizim xabarlari uchun ishlatiladi?",opts:["Report Window jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","File Menu jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Navigation Panel jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Status Messages hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash"],ans:3},
+  {q:"1C da Status Bar ning Status Messages elementi nima ko'rsatadi?",opts:["Hisobot natijalari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi ro'yxati jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Konfiguratsiya o'zgarishlari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tizim xabarlari va ogohlantirishlar"],ans:3},
+  {q:"Status Bar da Lock Indicator nima anglatadi?",opts:["Baza qulflanganligini ko'rsatadi","Hisobot tugagan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Konfiguratsiya yuklangan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl saqlangan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C ning Status Bar i qaysi rangda bo'lishi mumkin?",opts:["Turli ranglarda, holatga qarab","Faqatgina tizimdagi qizil jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi yashil jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi ko'k jarayonlarini va uning texnik parametrlarini sozlash"],ans:0},
+  {q:"Status Bar da qaysi ma'lumot konfiguratsiya bilan bog'liq?",opts:["User Password jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Internet Connection jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilishni ta’minlash","File Size jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Configuration Version hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash"],ans:3},
+  {q:"1C da Status Bar ning Lock Indicator i qachon ko'rinadi?",opts:["Hisobot ishga tushganda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Baza qulflangan paytda hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Har doim jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizimdagi administrator kirganda jarayonlarini va uning texnik parametrlarini sozlash"],ans:1},
+  {q:"Status Bar da Date/Time elementi qaysi formatda bo'ladi?",opts:["Faqatgina tizimdagi raqamlar bilan jarayonlarini va uning texnik parametrlarini sozlashni ta’minlash","Harflar bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Standart sana/vaqt formatida hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Rasm bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilishni ta’minlash"],ans:2},
+  {q:"1C ning Status Bar i qaysi operatsiyalardan keyin o'zgaradi?",opts:["Fayl ochganda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Login va logout dan keyin hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Grafik chizganda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilishni ta’minlash","Hisobot bosganda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilishni ta’minlash"],ans:1},
+  {q:"Status Bar da qaysi element foydalanuvchi huquqlarini ko'rsatadi?",opts:["Report Name jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","User Name hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Configuration Name jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","File Path jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilishni ta’minlash"],ans:1},
+  {q:"1C da Status Bar ning asosiy komponentlari qaysilar?",opts:["User Name, Date/Time, Database Name","File Menu, Edit Menu jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Report Window, Print Dialog jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Navigation Panel, Work Area jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C: Enterprise da platforma va konfiguratsiya o'rtasidagi farq nimada?",opts:["Platforma va konfiguratsiya bir xil narsa","Konfiguratsiya faqat grafik dizayn tizimini taxlil qilish","Platforma faqat veb-brauzer jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Platforma - ishga tushirish muhiti; konfiguratsiya -biznes logika va ob'ektlar"],ans:3},
+  {q:"Qaysi mijoz turi odatda eng ko'p funksionallikni qo'llab-quvvatlaydi?",opts:["Nogiron mijoz jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilishni sozlash","Qalin mijoz (thick client) hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tizimdagi PDF ko'ruvchi jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi mobil ilova jarayonlarini va uning texnik parametrlarini sozlash"],ans:1},
+  {q:"Boshqariladigan shakllar (managed forms) asosan qayerda ishlaydi?",opts:["Faqatgina tizimdagi brauzerda jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi Excelda jarayonlarini va uning texnik parametrlarini sozlash","Mijoz va serverda qoidalarga muvofiq jarayon","Faqatgina tizimdagi printerda jarayonlarini va uning texnik parametrlarini sozlash"],ans:2},
+  {q:"1C da oqim (pipeline) rejimi nimani anglatadi?",opts:["Grafik faylni ochish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumotlarni ketma-ket qayta ishlash va uzatish sxemasini taxlil qilish","Parolni shifrlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Internet tezligini o'lchash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"Rollar (roles) 1C da asosan nimani belgilaydi?",opts:["Faqatgina ulangan chop etish qurilmasining markasi va modelini aniqlash","Foydalanuvchining ruxsatlari va ko'rinish chegaralari","Faqatgina tizimdagi hisobot formati jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi rang sxemasi jarayonlarini va uning texnik parametrlarini sozlash"],ans:1},
+  {q:"Administrator roli odatda nimani boshqarishi mumkin?",opts:["Faqatgina tizimdagi rasm chizish jarayonlari","Faqatgina tizimdagi internet tarix jarayonlari","Foydalanuvchilar, rollar va tizim sozlamalari","Faqatgina tizimdagi klaviatura tartibi jarayonlari"],ans:2},
+  {q:"1C da seans parametrlari nim uchun ishlatiladi?",opts:["Faqatgina tizimdagi Excel ustunlari jarayonlarini va uning texnik parametrlarini sozlash","Seans davomida saqlanadigan va sozlanadigan qiymatlar","Faqatgina internet brauzeridagi vaqtinchalik cookie ma'lumotlarini boshqarish","Faqatgina chop etish qurilmasining qog'oz o'lchami va varoq parametrlarini belgilash"],ans:1},
+  {q:"Umumiy modullar (common modules) nimani soddalashtiradi?",opts:["Internetni o'chirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Takrorlanuvchi kodni markazlashtirish va qayta ishlatish","Grafik faylni siqish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumotlar bazasini o'chirish"],ans:1},
+  {q:"Ob'ekt modullari odatda qayerda joylashadi?",opts:["Faqatgina tizimdagi brauzer keshida jarayonlarini sozlash","Muayyan metadata ob'ekti bilan bog'langan","Faqatgina tizimdagi Word hujjatida jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi rasm papkasida jarayonlarini va uning texnik parametrlarini sozlash"],ans:1},
+  {q:"1C da voqealar obunasi (event subscription) nimaga xizmat qiladi?",opts:["Faqatgina tizimdagi hisobot rangini o'zgartirish jarayonlari","Belgilangan voqeada avtomatik ravishda kodni ishga tushirish","Faqatgina tizimdagi printerni o'chirish jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi fayl nomini jarayonlarini va uning texnik parametrlarini sozlash"],ans:1},
+  {q:"Rejalashtirilgan ishlar (scheduled jobs) nimani bajaradi?",opts:["Belgilangan vaqtda yoki intervallarda fon vazifalarini","Faqatgina tizimdagi brauzerni yopish jarayonlari vazifalari","Faqatgina tizimdagi foydalanuvchini bloklash jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi grafikni aylantirish jarayonlarini va uning texnik parametrlarini sozlash"],ans:0},
+  {q:"Almashish rejasi (exchange plan) qaysi vazifaga xizmat qiladi?",opts:["Tarmoqlar o'rtasida ma'lumotlarni sinxronlashtirish","Faqatgina tizimdagi rasm yuklash jarayonlari","Faqatgina tizimdagi parol tiklash jarayonlari","Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash"],ans:0},
+  {q:"To'liq matn qidiruv 1C da nimani tezlashtiradi?",opts:["Faqatgina tizimdagi printer tezligini jarayonlarini sozlash","Katta hajmdagi matn maydonlarida qidiruvni","Faqatgina kompyuter monitorining ekran yorqinligi va ranglarini tahrirlash","Faqatgina kompyuterga ulangan tashqi sichqoncha qurilmasining tezligini sozlash"],ans:1},
+  {q:"1C da indekslar nimaga yordam beradi?",opts:["Fayl nomini qisqartirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Internet paketlarini siqish jarayonlari","So'rovlar va tanlashlarni tezlashtirish","Grafik sifatini oshirish jarayonlarini alohida vizual ko'rinishi"],ans:2},
+  {q:"Fayl rejimidagi axborot bazasi qayerda saqlanadi?",opts:["Faqatgina tizimdagi bulutda majburiy jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi printer xotirasida jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi brauzer keshida jarayonlarini va uning texnik parametrlarini sozlash","Diskdagi fayl(lar) sifatida hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash"],ans:3},
+  {q:"Server rejimida ma'lumotlarni qayta ishlash qanday tashkil etiladi?",opts:["Hamma narsa faqat Excelda jarayonlarini alohida vizual ko'rinishi","Server va mijoz o'rtasida taqsimlangan yuklama","Faqatgina kompyuterning grafik karta xotirasi va uning resurslaridan foydalanish","Hamma narsa faqat printerda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C server klasteri nim uchun ishlatiladi?",opts:["Yuksaklashuvchanlik va yukni taqsimlash","Server va mijoz o'rtasida taqsimlangan yuklama","Faqatgina tizimdagi rasm hajmini oshirish jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina tizimdagi brauzer tarixini tozalash jarayonlarini va uning texnik parametrlarini sozlash"],ans:0},
+  {q:"Konfiguratsiyani yangilash jarayonida nimalarga e'tibor beriladi?",opts:["Faqatgina tizimdagi printer rangi jarayonlarini va uning texnik parametrlarini sozlash","Moslik, migratsiya va foydalanuvchilarni ogohlantirish","Faqatgina tizimdagi sichqoncha tezligi jarayonlarini va uning texnik parametrlarini sozlash","Hisobot tuzilmasini vizual va parametrlar bilan yig'ish imkonini"],ans:1},
+  {q:"1C da hisobot konstruktori nimani beradi?",opts:["Faqatgina kompyuter xotirasidagi MP3 formatdagi audio fayllarni ijro etish","Hisobot tuzilmasini vizual va parametrlar bilan yig'ish imkonini","Qidiruv faqat grafik uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizimdagi rasm chizish jarayonlarini va uning texnik parametrlarini sozlash"],ans:1},
+  {q:"Filtrlash va qidiruv farqi nimada?",opts:["Qidiruv faqat grafik uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Filtrlash - ro'yxatni cheklash; qidiruv - matn bo'yicha topish","Filtrlash faqat printer uchun jarayonlarini alohida vizual ko'rinishi","Ular har doim bir xil jarayonlarini alohida vizual ko'rinishi"],ans:1},
+  {q:"Subkontolar (subconto) hisob-kitobda nimani aniqlaydi?",opts:["Analitik kesim va tafsilot darajasini","Qidiruv faqat grafik uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizimdagi printer chegarasi jarayonlarini va uning texnik parametrlarini sozlash","Turli maqsadlar uchun hisob siyosati va tuzilmani"],ans:0},
+  {q:"BU/NU (buxgalteriya va boshqaruv hisobi) ajratilishi nimani anglatadi?",opts:["Hujjat faqat grafik jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizimdagi fayl formati jarayonlarini va uning texnik parametrlarini sozlash","Turli maqsadlar uchun hisob siyosati va tuzilmani","Faqatgina tizimdagi internet provayder jarayonlarini va uning texnik parametrlarini sozlash"],ans:2},
+  {q:"1C da hujjatning o'tkazilmagan holati nimani anglatadi?",opts:["Faqatgina tizimdagi fayl formati jarayonlarini va uning texnik parametrlarini sozlash","Ular farqsiz jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjat hali registrlarga ta'sir qilmagan","Hujjat faqat brauzerda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"1C da hujjatning o'tkazilgan holati nimani anglatadi?",opts:["Hujjat internetga yuklangan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hujjat asosida registr yozuvlari hosil bo'lgan","Ro'yxat — doimiy ma'lumotlar; hujjat — operatsiya va harakat","Faqatgina Microsoft Excel elektron jadvallarida matematik formulalar yozish"],ans:1},
+  {q:"1C da ro'yxat (catalog) va hujjat o'rtasidagi asosiy farq?",opts:["Ular farqsiz jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ro'yxat — doimiy ma'lumotlar; hujjat — operatsiya va harakat","Hujjat faqat rasm jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ro'yxat faqat hisobot jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da sanalar bo'yicha cheklov (period) nim uchun ishlatiladi?",opts:["Hujjat internetga yuklangan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina Microsoft Excel elektron jadvallarida matematik formulalar yozish","Ro'yxat — doimiy ma'lumotlar; hujjat — operatsiya va harakat","Hisobot va qidiruvni ma'lum vaqt oralig'iga bog'lash"],ans:3},
+  {q:"1C da ombor qoldiqlarini ko'rsatuvchi hisobot qaysi turga yaqin?",opts:["Faqatgina interfeysdagi harakatlanuvchi grafik animatsiyalar bilan ishlash","Ro'yxat va qoldiq tahlili hisobotlari","Faqatgina tizim ichidagi audio musiqa pleyerini boshqarish va ishga tushirish","Faqatgina veb-brauzer uchun mo'ljallangan tashqi plagin va kengaytmalarni yuklash"],ans:1},
+  {q:"1C da narx turlari (masalan, o'rtacha) qaysi kontekstda muhim?",opts:["Faqatgina internet brauzeridagi vaqtinchalik cookie ma'lumotlarini boshqarish","Ro'yxat va qoldiq tahlili hisobotlari","Inventarizatsiya va baholash sxemalarida","Faqatgina Microsoft Excel elektron jadvali"],ans:2},
+  {q:"1C da valyuta kurslari odatda qayerda saqlanadi?",opts:["Ma'lumotnomalar yoki alohida jadval/registrlar bo'yicha sxema bo'yicha","Sanoat texnikalarini ishlab chiqarishda","Faqatgina tizimdagi brauzer tarixida jarayonlarini va uning texnik parametrlarini sozlash","Korxonaning buxgalteriya hisob-kitob tizimi"],ans:0},
+  {q:"1C da kontragent nima?",opts:["Korxonaning buxgalteriya hisob-kitob tizimi","Internet orqali ishlovchi maxsus xizmat turi","Tashqi yoki ichki hamkor (mijoz, ta'minotchi va hokazo)","Faqatgina Microsoft Excel jadvallarining ustunlari va satrlarini formatlash"],ans:2},
+  {q:"1C da shartnomalar odatda qanday ob'ekt bilan bog'lanadi?",opts:["Faqatgina dizayn loyihasidagi grafik qatlamlar va vizual effektlarni sozlash","Grafik tasvirlar bilan ishlash imkoniyatida","Dastur sozlamalarini saqlash vazifasida","Hujjatlar va ma'lumotnomalar bilan (sxema bo'yicha)"],ans:3},
+  {q:"1C da bank hisob-kitoblari integratsiyasi nimani anglatadi?",opts:["Qurilmalar ro'yxati jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hisobot turi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina chop etish qurilmasining texnik diagnostikasi va holatini tekshirish","Bank hujjatlari va dastur operatsiyalarini moslashtirish"],ans:3},
+  {q:"1C da elektron hujjat aylanishi (EDI) nimaga xizmat qiladi?",opts:["Ma'lumot bazasini yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi rejimini sozlash","Tashqi tizimlar bilan standartlashtirilgan almashinuv","Faqatgina Microsoft Excel dasturidagi avtomatlashtirilgan makros buyruqlari"],ans:2},
+  {q:"1C da chek va KKM integratsiyasi nimani talab qiladi?",opts:["Tovar va to'lov operatsiyalarini qoidalarga muvofiq qayd etish","Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash","Matn faylini saqlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da ish vaqti hisobi qaysi modul bilan bog'liq bo'lishi mumkin?",opts:["Faqatgina tizim ichidagi audio musiqa pleyerini boshqarish va ishga tushirish","Kadrlar va ish haqi sxemasi bo'yicha","Hisobotlarni saqlashga jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik fayllarga jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da ishlab chiqarish buyurtmasi nimani boshqaradi?",opts:["Ma'lumotlarni tahlil qilish va chiqarish uchun","Ishlab chiqarish jarayonlari va resurslar rejasini","Dastur kodini tuzish uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina Microsoft Excel jadvallarining ustunlari va satrlarini formatlash"],ans:1},
+  {q:"1C da sifat nazorati hujjatlari nimani qayd etadi?",opts:["Avtomobil ta'mirlash servisining hujjati","Tekshiruv natijalari va muvofiqlik","Servis xizmatlari va xizmat ko'rsatish ishlarini yuklash uchun hujjat","Faqatgina printer qurilmasida yuzaga keladigan texnik xatoliklarni aniqlash"],ans:1},
+  {q:"1C da ishlab chiqarish qoldiqlari nimani aks ettiradi?",opts:["Faqatgina Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish","Faqatgina tizimdagi internet tezligi jarayonlarini va uning texnik parametrlarini sozlash","Faqatgina veb-brauzer uchun mo'ljallangan tashqi plagin va kengaytmalarni yuklash","Jarayonlardagi yarim tayyor mahsulot va holat"],ans:3},
+  {q:"1C da budjetlash moduli nimaga yordam beradi?",opts:["Hisobot shablonini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Server sozlamalarini saqlash jarayonlarini alohida vizual ko'rinishda","Reja va fakt bo'yicha moliyaviy boshqaruv","Faqatgina kompyuter xotirasidagi MP3 formatdagi audio fayllarni ijro etish"],ans:2},
+  {q:"1C da CRM elementlari nimani qamrab oladi?",opts:["Faqatgina internet brauzeridagi vaqtinchalik cookie ma'lumotlarini boshqarish","Mahsulot xususiyatlarini hisoblash va variantlarni boshqarish","Foydalanuvchi huquqlarini ro'yxatga olish","Mijozlar bilan munosabatlar va savdo voronikasi"],ans:3},
+  {q:"1C da logistik va yetkazib berish moduli nimani optimallashtiradi?",opts:["Yangi baza yaratish, struktura belgilash, ma'lumotlarni import qilish","Maket yaratish, himoyalash, chop etish","Yetkazib berish marshrutlari va ombor oqimini","Faqatgina internet brauzerining kesh xotirasi va qidiruvlar tarixini saqlash"],ans:2},
+  {q:"1C da ishlab chiqarish rejasi va MRP tushunchasi nimani bog'laydi?",opts:["Faqatgina printer qurilmasining rangli siyohi va katrij darajasini aniqlash","Ehtiyoj va resurslarni ishlab chiqarish bilan uyg'unlashtirish","Registr, hujjat, ma'lumotnoma hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Rasm obyekti jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da shartnoma bo'yicha hisob-kitob nimani kuzatadi?",opts:["Faqatgina kompyuterdagi internet brauzerining yangilangan dasturiy versiyasi","Bajarilish, to'lov va qarz holatlarini","Matn stringi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Massiv jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da avans va hisob-kitob qoldiqlari nimani aks ettiradi?",opts:["Tovarlar, mijozlar, kassalar hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Noaniq yozuv jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Oldindan to'lovlar va hisobdan chiqarish holatini","Faqatgina kompyuter xotirasidagi audio musiqa fayllarini saqlash va ko'rish"],ans:2},
+  {q:"1C da bank va kassa operatsiyalari farqi nimada?",opts:["Bank — bank hisobvaraqlari; kassa — naqd pul operatsiyalari","Ular har doim bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Atributlar, o'lcham, rang jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ro'yxat, tasvir, fayl jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da valyuta operatsiyalari qaysi ma'lumotlarga bog'liq?",opts:["Kurslar, valyuta va hisob siyosatiga","Mantiqiy qoidalar va tushunchalar bo'yicha ma'lumot","Internet sozlamalari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik elementlar jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da qarz va debitor-kreditor hisobi nimani ko'rsatadi?",opts:["Moliyaviy resurslar va miqdorlarni hisoblash","Internet so'rovlarini yuborish","Pul majburiyatlari va talablarini","Faqatgina tizimdagi printer diagnostikasini jarayonlarini va uning texnik parametrlarini sozlash"],ans:2},
+  {q:"1C da inventarizatsiya hujjati nimani tasdiqlaydi?",opts:["Haqiqiy qoldiqlar va hisob-kitob farqlarini","Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash","Strukturaviy va statistik ma'lumotlar","Rasm pikseli jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da narx va chegirmalar siyosati nimani boshqaradi?",opts:["Savdo shartlari va rentabellikni","Faqatgina interfeysdagi harakatlanuvchi grafik animatsiyalar bilan ishlash","Server manzilini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Internet linkini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da ishlab chiqarish xarajatlari yig'imi nimani anglatadi?",opts:["Ma'lumotlar bazasini ishlatishda","Serverni ishga tushirishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Mahsulot tannarxini tuzish uchun xarajatlarni jamlash","Veb-brauzer uchun mo'ljallangan tashqi plagin va kengaytmalarni yuklash"],ans:2},
+  {q:"1C da bo'linmalar va markazlar nimaga xizmat qiladi?",opts:["Faqatgina Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish","Tahlil va hisobotni tashkilot tuzilmasi bo'yicha bo'lish","Inventarizatsiya, narx o'zgarishlari, holatlar bo'yicha","Rasm fayllar jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da loyiha hisobi (project) nimani kuzatadi?",opts:["Faqatgina kompyuterdagi internet brauzerining yangilangan dasturiy versiyasi","Loyiha bo'yicha xarajat va daromadlarni","Tizimga oid ob'ektlar to'plami","Hujjatga bog'liq fayl jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da shaxsiy hisob va subhisoblar nimani aniqlaydi?",opts:["Hujjat yo'qoladi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Server restart bo'ladi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hisob plandagi detallashtirish darajasini","Faqatgina tizimdagi printer modelini jarayonlarini va uning texnik parametrlarini sozlash"],ans:2},
+  {q:"1C da operatsion hisobot va boshqaruv hisoboti farqi?",opts:["Operatsion — kunlik jarayonlar; boshqaruv — KPI va tahlil","Boshqaruv faqat musiqa jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Operatsion faqat rasm jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ular bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da ichki nazorat va audit izlari nimani ta'minlaydi?",opts:["Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash","Soddalashtirilgan tovar aylanishi","Og'irlik rejimi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","O'zgarishlar va kirishlarni kuzatish imkonini"],ans:3},
+  {q:"1C da ma'lumotlarni eksport qilish (masalan, Excel) nimaga xizmat qiladi?",opts:["Serverga kirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi parolini saqlash","Tashqi tahlil va almashinuv uchun","Faqatgina dastur interfeysidagi turli xil rasm animatsiyalarini ko'rsatish"],ans:2},
+  {q:"1C da import qilish jarayonida nimaga e'tibor beriladi?",opts:["Tizim xavfsizligini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumotlarni zaxiralashni jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Xizmat ishlari va kafolatni hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Ustunlar mosligi, kodlash va takrorlanishlarni boshqarish"],ans:3},
+  {q:"1C da foydalanuvchi interfeysidagi panel va bo'limlar nimani tashkil qiladi?",opts:["Ish jarayonini tezlashtirish va xatoliklarni kamaytirish uchun","Fayl hajmini oshirish uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Navigatsiya va ish maydonini hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tizimdagi Excel formulalarini jarayonlarini va uning texnik parametrlarini sozlash"],ans:2},
+  {q:"1C da tezkor tugmalar va buyruq paneli nimani tezlashtiradi?",opts:["Grafik hajmini oshirish uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi izohlarini ko'paytirish uchun","Takrorlanuvchi amallarni hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tizimdagi internet tezligini jarayonlarini va uning texnik parametrlarini sozlash"],ans:2},
+  {q:"1C da kontekstli menyular nimani beradi?",opts:["Faqatgina tizim ichidagi audio musiqa pleyerini boshqarish va ishga tushirish","Faqatgina Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish","Ob'ekt holatiga mos amallarni hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tashqi grafik fayllar va turli xildagi rasmlarni tizimga import qilish"],ans:2},
+  {q:"1C da xabarnomalar va ogohlantirishlar qayerda ko'rinadi?",opts:["Mahsulot variantlari rejalashtirilgan ma'lumotlarda","Hisob-kitob bo'limlarida jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Status xabarlari va tizim bildirishnomalarida","Faqatgina tizimdagi brauzer tarixida jarayonlarini va uning texnik parametrlarini sozlash"],ans:2},
+  {q:"1C da sessiya va ulanish uzilishi nimaga olib kelishi mumkin?",opts:["Multimedia pleyeridagi musiqa sifati va audio parametrlarini sozlash","Faqatgina Microsoft Excel jadvallarining ustunlari va satrlarini formatlash","Saqlanmagan o'zgarishlarni yo'qotish xavfini","Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash"],ans:2},
+  {q:"1C da zaxira nusxa (backup) nimani himoya qiladi?",opts:["Struktura va shablon hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Qurilmalar drayveri jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Rasm chizish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumotlar bazasi va muhim sozlamalarni"],ans:3},
+  {q:"1C da tiklash (restore) jarayoni nimani talab qiladi?",opts:["Faqatgina kompyuter xotirasidagi audio musiqa fayllarini saqlash va ko'rish","To'g'ri zaxira va mos versiya bilan ishlashni","Grafik yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tizim sozlamalarini saqlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da versiya bilan moslik nima uchun muhim?",opts:["Yangilanishda ma'lumotlar buzilmasligi uchun","Faqatgina grafik tasvirlar va rasmlarning piksel o'lchamlarini tahrirlash","Hisob, tovar, xizmat hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Dastur, raport, yangilik jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da sinxron va asinxron chaqiriqlar farqi nimada?",opts:["Sinxron -kutish; asinxron - fon jarayonlari","Sinxron faqat printer jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Asinxron faqat musiqa jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ular har doim bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da xotira va ishlash tezligi muammolarida birinchi qadam nima?",opts:["Ish jarayonining matematik modeli","Mijoz fikri jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina veb-brauzer uchun mo'ljallangan tashqi plagin va kengaytmalarni yuklash","Profil va loglarni tahlil qilish"],ans:3},
+  {q:"1C da ma'lumotlar yaxlitligi (integrity) nimani anglatadi?",opts:["Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash","Qoidalar va bog'lanishlarga muvofiqlik","Faqatgina tashqi grafik fayllar va turli xildagi rasmlarni tizimga import qilish","Faqatgina multimedia pleyeridagi musiqa sifati va audio parametrlarini sozlash"],ans:1},
+  {q:"1C da tranzaksiya tushunchasi nimani kafolatlaydi?",opts:["Hisob-kitobning saqlanishi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl zaxirasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina internet brauzerining kesh xotirasi va qidiruvlar tarixini saqlash","Yoki barcha o'zgarishlar, yoki hech biri (atomicity)"],ans:3},
+  {q:"1C da blokirovka va konkurent kirish nimaga bog'liq?",opts:["E-mail xabarnoma jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Portfel diagrammasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizim ichidagi audio musiqa pleyerini boshqarish va ishga tushirish","Bir vaqtda bir nechta foydalanuvchi bilan ishlashda ma'lumotlarni himoya qilish"],ans:3},
+  {q:"1C da jurnal yozuvlari nimani kuzatadi?",opts:["Muhim operatsiyalar va o'zgarishlarni","Hujjat yoki hisobot ko'rinishi va standart bloki","Serverni qayta ishga tushirishni","Faqatgina Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish"],ans:0},
+  {q:"1C da integratsiya API va veb-xizmatlar nimaga yordam beradi?",opts:["Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash","Fayllarni jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Parol tarixi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tashqi tizimlar bilan avtomatlashtirilgan aloqa"],ans:3},
+  {q:"1C da xavfsizlik siyosati nimani belgilaydi?",opts:["Kirish, ma'lumotlar va amallar chegaralarini","Faqatgina tizimdagi Excel ustunini jarayonlarini va uning texnik parametrlarini sozlash","Parol tarixi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik parametrlarini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da shifrlash va parol siyosati nimani kamaytiradi?",opts:["Ruxsatsiz kirish va ma'lumot sizib chiqish xavfini","Modeldagi kriteriyalar ro'yxatini saqlash uchun","Faylni bosib chiqarish uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizimdagi musiqa sifatini jarayonlarini va uning texnik parametrlarini sozlash"],ans:0},
+  {q:"1C da audit va foydalanuvchi harakatlari jurnali nimaga xizmat qiladi?",opts:["Tekshiruv va javobgarlikni ta'minlash","Faqatgina Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish","Yangi hisobot yaratishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Tizimni yangilashda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da test bazasi va ishlab chiqish muhiti nim uchun ishlatiladi?",opts:["Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash","Server xavfsizligi uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Statik hisobot uchun jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","O'zgarishlarni xavfsiz sinash uchun"],ans:3},
+  {q:"1C da konfiguratsiyani taqqoslash va nazorat qilish nimani yengillashtiradi?",opts:["Server yadro konfiguratsiyasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Internet tezligi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl ruxsatlari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","O'zgarishlarni kuzatish va xatolarni kamaytirish"],ans:3},
+  {q:"1C da kodlash standartlari va modul tuzilishi nimaga yordam beradi?",opts:["Faqatgina printer qurilmasining rangli siyohi va katrij darajasini aniqlash","Qo'llab-quvvatish va rivojlantirish sifatiga","Hisobot yoki hujjatni sozlashda","Serverni yoqishda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da xatoliklarni tutish va xabar berish mexanizmi nimani yaxshilaydi?",opts:["Vaqt bo'yicha kirim-chiqimlar va statistikalar","Hujjat metadata bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Diagnostika va foydalanuvchi tajribasini","Faqatgina Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish"],ans:2},
+  {q:"1C da ma'lumotlar migratsiyasi nimani anglatadi?",opts:["Faqatgina multimedia pleyeridagi musiqa sifati va audio parametrlarini sozlash","Eski strukturadan yangisiga o'tkazish jarayonini","Ro'yxatlar ko'proq ichki tizim ob'ektlari, ma'lumotnomalar referensiya ob'ektlar","Ma'lumotnomalar faqat fayllar uchun"],ans:1},
+  {q:"1C da hisobotlarni jadvalga eksport va chop etish farqi?",opts:["Eksport — fayl; chop — printer yoki PDF","Ular bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Internet so'rovi yaratiladi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl o'chadi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da PDF va Excel formatlari tanlashda nimani hisobga olish kerak?",opts:["Keyingi qayta ishlash va hajm talablarini","Faqatgina tizimdagi brauzer plaginini jarayonlarini va uning texnik parametrlarini sozlash","Rasm o'lchamini oshirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi parolini bekor qilish"],ans:0},
+  {q:"1C da ko'p valyutali hisob-kitobda nimaga e'tibor beriladi?",opts:["Faqatgina chop etish qurilmasining qog'oz o'lchami va varoq parametrlarini belgilash","Multimedia pleyeridagi musiqa sifati va audio parametrlarini sozlash","Kurslar, qayta baholash va farqlar","Faqatgina Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish"],ans:2},
+  {q:"1C da ombor va joylashuv (ombor-joy) farqi nimada?",opts:["Ombor — saqlash joyi; joylashuv — aniq adresatsiya sxemasi bo'yicha","Ombor faqat rasm jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ular har doim bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Joylashuv faqat musiqa jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da seriya va partiya hisobi nimani kuzatadi?",opts:["Faqatgina internet brauzerining kesh xotirasi va qidiruvlar tarixini saqlash","Ishlab chiqarish partiyalari va muddati bo'yicha","Keraksiz elementlarni kamaytirish va ma'lumotni tez chiqarish","Muvofiqlik va rasmiy tasdiqlarni"],ans:1},
+  {q:"1C da sifat sertifikatlari va hujjatlar nimani qamrab oladi?",opts:["Muvofiqlik va rasmiy tasdiqlarni","Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash","Faqatgina tizim ichidagi audio musiqa pleyerini boshqarish va ishga tushirish","Faqatgina grafik tasvirlar va rasmlarning piksel o'lchamlarini tahrirlash"],ans:0},
+  {q:"1C da ishlab chiqarish normativlari nimani belgilaydi?",opts:["Ishlash vaqtini va xatoliklarni","Tarmoq paketlarini jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish","Resurs va vaqt me'yorlarini hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash"],ans:3},
+  {q:"1C da ishlab chiqarish cheklovlari (resurs) nimani aks ettiradi?",opts:["Foydalanuvchi interfeysi dizayni","Server xavfsizligi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ishlab chiqarish quvvati va navbatlarni","Faqatgina multimedia pleyeridagi musiqa sifati va audio parametrlarini sozlash"],ans:2},
+  {q:"1C da xizmat ko'rsatish shartnomasi va buyurtma farqi?",opts:["Buyurtma faqat printer jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ular bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Shartnoma — ramka shartlar; buyurtma — aniq ish hajmi","Shartnoma faqat rasm jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"1C da kafolat va servis tarixchasi nimani saqlaydi?",opts:["Faqatgina Microsoft Excel jadvallarining ustunlari va satrlarini formatlash","Faqatgina kompyuter xotirasidagi audio musiqa fayllarini saqlash va ko'rish","Mijoz uskunalari va xizmat voqealarini","Faqatgina veb-brauzer uchun mo'ljallangan tashqi plagin va kengaytmalarni yuklash"],ans:2},
+  {q:"1C da SLA va javob vaqtlarini kuzatish nimaga xizmat qiladi?",opts:["Foydalanuvchi nomi va vaqt hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Grafik fayllar jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Konfiguratsiya sozlamalari jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Xizmat sifatini boshqarish va hisobot berish"],ans:3},
+  {q:"1C da mobil va masofaviy ish rejimi nimani talab qiladi?",opts:["Faqatgina chop etish qurilmasining texnik diagnostikasi va holatini tekshirish","Xavfsiz ulanish va cheklangan funksiyalar strategiyasini","File Menu jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Configuration Window jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da bulut va lokal server tanlashida nimani solishtirish kerak?",opts:["Hisobot oynasida jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Navigatsiya panelida jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Xavfsizlik, tezlik va boshqaruv modelini","Faqatgina veb-brauzer uchun mo'ljallangan tashqi plagin va kengaytmalarni yuklash"],ans:2},
+  {q:"1C da ma'lumotlar eksporti va integratsiya xatolari uchun umumiy yondashuv?",opts:["Faqatgina Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish","Loglar, qayta urinish va ma'lumotlarni tekshirish","Kun tartibi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizimdagi vaqt jarayonlarini va uning texnik parametrlarini sozlash"],ans:1},
+  {q:"1C da foydalanuvchi qo'llanmasi va ichki yordam tizimi nimani yaxshilaydi?",opts:["O'rganish va xatolarni kamaytirish","Faqatgina internet brauzeridagi vaqtinchalik cookie ma'lumotlarini boshqarish","Hujjat yaratish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Grafik tahrirlash jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da sinov (test) muhiti va prod muhiti farqi nimada?",opts:["Sinov — tajriba; prod — asosiy ishlatish","Prod faqat musiqa jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ular bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Sinov faqat rasm jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da configuration ob'ektlarining nomlanishi nimaga yordam beradi?",opts:["User Name va Date/Time hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Fayl hajmi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Qidiruv va qo'llab-quvvatishni osonlashtirishga","Faqatgina chop etish qurilmasining texnik diagnostikasi va holatini tekshirish"],ans:2},
+  {q:"1C da metadata va kod modullari o'rtasidagi bog'liq?",opts:["Ular bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Metadata tuzilmani belgilaydi; kod xatti-harakatlarni","Kod faqat printer jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Metadata faqat rasm jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da standart va maxsus konfiguratsiya farqi?",opts:["Ular har doim bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Standart faqat musiqa jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Standart — tayyor yechim; maxsus — sozlangan","Maxsus faqat brauzer jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:2},
+  {q:"1C da litsenziyalash va foydalanuvchi soni cheklovi nimani belgilaydi?",opts:["Faqatgina tizimdagi rasm piksellarini jarayonlarini va uning texnik parametrlarini sozlash","Qaysi rejim va qancha foydalanuvchi ruxsat etilganini","Tizim monitoringida hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Fayl saqlashda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da texnik qo'llab-quvvatlash va yangilanish siyosati nimani ta'minlaydi?",opts:["Faqatgina veb-brauzer uchun mo'ljallangan tashqi plagin va kengaytmalarni yuklash","Barqaror ishlash va xavfsizlik patchlarini","Uzun operatsiyalarning holatini ko'rsatish","Hisobot chiqarish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da ma'lumotlar tozalashi va arxivlash strategiyasi nimaga xizmat qiladi?",opts:["Quyi panelda hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","O'ng panelda jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hajmni boshqarish va tezlikni saqlash","Faqatgina Microsoft Excel elektron jadvallarida matematik formulalar yozish"],ans:2},
+  {q:"1C da hisobot va dashboard farqi nimada?",opts:["Dashboard faqat musiqa jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hisobot — ma'lumot chiqarish; dashboard — ko'rsatkichlar va vizualizatsiya","Ular bir xil jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Hisobot faqat printer jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da KPI va boshqaruv ko'rsatkichlari qaysi qatlamda ishlatiladi?",opts:["Faqatgina tizimdagi printer diagnostikasida jarayonlarini va uning texnik parametrlarini sozlash","Tahlil va qaror qabul qilishda","Yangi tugmasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","O'chirish tugmasi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da ma'lumotlar sifati (to'g'ri kiritish) nimani kamaytiradi?",opts:["Hisobot va qarorlardagi xatolarni","Joriy vaqt jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Foydalanuvchi nomi jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizimdagi musiqa sifatini jarayonlarini va uning texnik parametrlarini sozlash"],ans:0},
+  {q:"1C da rollar va profillar bilan kirish sxemasi nimani soddalashtiradi?",opts:["Ruxsatlarni guruhlash va boshqarishni","Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash","Baza nomi sifatida hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tizimdagi raqam bilan jarayonlarini va uning texnik parametrlarini sozlash"],ans:0},
+  {q:"1C da ish jarayonlari (workflow) va kelishuvlar nimaga yordam beradi?",opts:["Grafik bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Rang bilan jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Faqatgina tizim ichidagi audio musiqa pleyerini boshqarish va ishga tushirish","Hujjatlar tasdiqlash va ketma-ketliklarni boshqarish"],ans:3},
+  {q:"1C da integratsiya xatolari uchun diagnostika ro'yxati nimani tekshirish kerak?",opts:["Ulanish, autentifikatsiya va ma'lumot formatini","Faqatgina internet brauzerining kesh xotirasi va qidiruvlar tarixini saqlash","Konfiguratsiya o'zgartirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Fayl nomini o'zgartirish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da ma'lumotlar bazasini optimallashtirish va indekslarni yangilash nimaga ta'sir qiladi?",opts:["Faqatgina tizimdagi printer diagnostikasiga jarayonlarini va uning texnik parametrlarini sozlash","So'rovlar tezligiga va barqarorlikka","Versiya raqami bilan hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Faqatgina tizimdagi sana bilan jarayonlarini va uning texnik parametrlarini sozlash"],ans:1},
+  {q:"1C da foydalanuvchi tajribasini yaxshilash (UX) uchun amaliy qoida nima?",opts:["Faqatgina tashqi grafik fayllar va turli xildagi rasmlarni tizimga import qilish","Kerakli maydonlarni tartibga solish va xatolarni tushunarli ko'rsatish","Report Window jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","File Menu jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:1},
+  {q:"1C da ma'lumotlarni sinxronlashtirish va dublikatlarni boshqarish nimani kamaytiradi?",opts:["Nomuvofiqlik va takroriy yozuvlarni","Grafik faylni siqish jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","Ma'lumotlar bazasini o'chirish","Turli ranglarda, holatga qarab"],ans:0},
+  {q:"1C da hisobot parametrlari va filtrlarni oldindan sozlash nimani beradi?",opts:["Takrorlanuvchi hisobotlarni tez yaratishni","Faqatgina printerni kalibrlash va uning texnik sozlamalarini to'g'rilash","Internet Connection jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish","File Size jarayonlarini alohida vizual ko'rinishda tizimli tahlil qilish"],ans:0},
+  {q:"1C da ma'lumotlar eksporti va BI tizimlariga uzatish nimani talab qiladi?",opts:["Faqatgina grafik tasvirlar va rasmlarning piksel o'lchamlarini tahrirlash","Aniq maydonlar, vaqt oralig'i va kodlashni","Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish","Veb-brauzer uchun mo'ljallangan tashqi plagin va kengaytmalarni yuklash"],ans:1},
+  {q:"1C da konfiguratsiyani hujjatlashtirish nimaga yordam beradi?",opts:["Muayyan metadata ob'ekti bilan bog'langan","Jamoa ishi va keyingi rivojlantirishga","Belgilangan voqeada avtomatik ravishda kodni ishga tushirish","Tizim ichidagi audio musiqa pleyerini boshqarish va ishga tushirish"],ans:1},
+  {q:"1C da sinov ssenariylari va regressiya testlari nimani kamaytiradi?",opts:["Belgilangan vaqtda yoki intervallarda fon vazifalarini","Yangilanishdan keyingi buzilishlar xavfini","Tashqi grafik fayllar va turli xildagi rasmlarni tizimga import qilish","Microsoft Excel jadvallarining ustunlari va satrlarini formatlash"],ans:1},
+  {q:"1C da ma'lumotlar migratsiyasidan oldin nimani tekshirish tavsiya etiladi?",opts:["Internet brauzeridagi vaqtinchalik cookie ma'lumotlarini boshqarish","Tarmoqlar o'rtasida ma'lumotlarni sinxronlashtirish","Zaxira nusxa va moslik rejasini","Printerni kalibrlash va uning texnik sozlamalarini to'g'rilash"],ans:2},
+  {q:"1C da foydalanuvchi o'qitish va rollar bo'yicha yo'riqnomalar nimani oshiradi?",opts:["Faqatgina veb-brauzer uchun mo'ljallangan tashqi plagin va kengaytmalarni yuklash","Faqatgina dastur interfeysidagi turli xil rasm animatsiyalarini ko'rsatish","Microsoft Excel elektron jadvalidagi kataklar fon rangini o'zgartirish","Xatolarni kamaytirish va samaradorlikni"],ans:3},
+  {q:"1C da monitoring va server yuklamasini kuzatish nimaga xizmat qiladi?",opts:["Proaktiv muammalarni aniqlash va rejalashtirish","Katta hajmdagi matn maydonlarida qidiruvni","Chop etish qurilmasining texnik diagnostikasi va holatini tekshirish","Faqatgina grafik tasvirlar va rasmlarning piksel o'lchamlarini tahrirlash"],ans:0},
+  {q:"1C da ma'lumotlar maxfiyligi va shaxsiy ma'lumotlarni himoya qilish nimani talab qiladi?",opts:["Internet brauzerining kesh xotirasi va qidiruvlar tarixini saqlash","Kirish nazorati, shifrlash va siyosatlarni","Diskdagi fayl(lar) sifatida hamda uning barcha zaruriy mexanizmlarini to'liq ta'minlash","Microsoft Excel elektron jadvallarida matematik formulalar yozish"],ans:1}
 ];
-
-const SECTIONS = [
-  {label:"1-bo'lim", range:[0,19],  desc:"1C asoslari va tushunchalar",   no:"01"},
-  {label:"2-bo'lim", range:[20,39], desc:"Ob'ektlar va ma'lumotnomalar",  no:"02"},
-  {label:"3-bo'lim", range:[40,59], desc:"Registrlar va hisobotlar",      no:"03"},
-  {label:"4-bo'lim", range:[60,79], desc:"Optimallashtirish va modullar", no:"04"},
-  {label:"5-bo'lim", range:[80,99], desc:"Status Bar va interfeys",       no:"05"},
-];
-const ALL_SECTION = {label:"Umumiy test", range:[0,99], desc:"Barcha 100 ta savol — to'liq imtihon", no:"★", all:true};
+/* ============================================================
+   Sections built dynamically: 20 questions each,
+   last section holds the remainder, plus a full "Umumiy test".
+============================================================ */
+function buildSections() {
+  const total = ALL_QUESTIONS.length;
+  const secs = [];
+  let idx = 0, no = 1;
+  while (idx < total) {
+    const start = idx;
+    const end = Math.min(idx + 20, total) - 1;
+    secs.push({
+      label: no + "-bo'lim",
+      range: [start, end],
+      no: String(no).padStart(2, '0')
+    });
+    idx = end + 1;
+    no++;
+  }
+  return secs;
+}
+const SECTIONS = buildSections();
+const ALL_SECTION = {
+  label: "Umumiy test",
+  range: [0, ALL_QUESTIONS.length - 1],
+  desc: "Barcha " + ALL_QUESTIONS.length + " ta savol — to'liq imtihon",
+  no: "\u2605",
+  all: true
+};
 
 let currentSection = null;
 let questions = [];
@@ -694,21 +804,22 @@ function prepareQuestions(pool) {
 }
 
 function buildHome() {
+  document.getElementById('totalQCount').textContent = ALL_QUESTIONS.length + " ta savol";
   const grid = document.getElementById('sectionsGrid');
   grid.innerHTML = '';
   SECTIONS.forEach((s) => {
     const start = s.range[0] + 1;
     const end = s.range[1] + 1;
+    const count = end - start + 1;
     const card = document.createElement('div');
     card.className = 'section-card';
-    card.innerHTML = `
-      <div class="card-icon">${s.no}</div>
-      <div class="card-body">
-        <div class="card-title">${s.label} — ${s.desc}</div>
-        <div class="card-desc">${start}–${end}-savollar · 20 ta savol</div>
-      </div>
-      <div class="card-arrow">▸</div>
-    `;
+    card.innerHTML =
+      '<div class="card-icon">' + s.no + '</div>' +
+      '<div class="card-body">' +
+        '<div class="card-title">' + s.label + '</div>' +
+        '<div class="card-desc">' + start + '\u2013' + end + '-savollar \u00b7 ' + count + ' ta savol</div>' +
+      '</div>' +
+      '<div class="card-arrow">\u25b8</div>';
     card.onclick = () => startQuiz(s);
     grid.appendChild(card);
   });
@@ -717,14 +828,13 @@ function buildHome() {
   allGrid.innerHTML = '';
   const allCard = document.createElement('div');
   allCard.className = 'section-card all-card';
-  allCard.innerHTML = `
-    <div class="card-icon">★</div>
-    <div class="card-body">
-      <div class="card-title">${ALL_SECTION.label} — ${ALL_SECTION.desc}</div>
-      <div class="card-desc">1–100-savollar · barcha savollar tasodifiy tartibda</div>
-    </div>
-    <div class="card-arrow">▸</div>
-  `;
+  allCard.innerHTML =
+    '<div class="card-icon">\u2605</div>' +
+    '<div class="card-body">' +
+      '<div class="card-title">' + ALL_SECTION.label + '</div>' +
+      '<div class="card-desc">1\u2013' + ALL_QUESTIONS.length + '-savollar \u00b7 barcha savollar tasodifiy tartibda</div>' +
+    '</div>' +
+    '<div class="card-arrow">\u25b8</div>';
   allCard.onclick = () => startQuiz(ALL_SECTION);
   allGrid.appendChild(allCard);
 }
@@ -737,7 +847,9 @@ function startQuiz(section) {
   current = 0;
   results = [];
 
-  document.getElementById('quizSectionName').textContent = section.label + ' — ' + section.desc;
+  const desc = section.desc ||
+    ('Savollar ' + (a + 1) + '\u2013' + (b + 1));
+  document.getElementById('quizSectionName').textContent = section.label + ' \u2014 ' + desc;
   document.getElementById('quizTabName').textContent = section.label;
   document.getElementById('sbSection').textContent = 'Bo\'lim: ' + section.label;
   document.getElementById('restartBtn').style.display = 'flex';
@@ -751,20 +863,19 @@ function restartCurrent() {
 }
 
 function renderQuestion() {
-  answered = false;
   const q = questions[current];
   const total = questions.length;
+  // a question is "answered" if it already has a recorded choice
+  answered = (q.chosenIdx !== undefined && q.chosenIdx !== null);
 
-  document.getElementById('qHead').textContent = `SAVOL ${current + 1}`;
-  document.getElementById('quizCounter').textContent = `Savol ${current + 1} / ${total}`;
+  document.getElementById('qHead').textContent = 'SAVOL ' + (current + 1);
+  document.getElementById('quizCounter').textContent = 'Savol ' + (current + 1) + ' / ' + total;
   document.getElementById('qText').textContent = q.q;
 
   const pct = Math.round((current / total) * 100);
   document.getElementById('progressFill').style.width = pct + '%';
   document.getElementById('progressLabel').textContent = pct + '%';
-  document.getElementById('sbProgress').textContent = `Holat: ${current + 1}/${total} savol`;
-
-  document.getElementById('nextRow').classList.remove('visible');
+  document.getElementById('sbProgress').textContent = 'Holat: ' + (current + 1) + '/' + total + ' savol';
 
   const keys = ['A', 'B', 'C', 'D'];
   const wrap = document.getElementById('optionsWrap');
@@ -772,14 +883,55 @@ function renderQuestion() {
   q.opts.forEach((opt, i) => {
     const el = document.createElement('div');
     el.className = 'option';
-    el.innerHTML = `
-      <div class="opt-key">${keys[i]}</div>
-      <div class="opt-text">${opt}</div>
-      <div class="opt-feedback"></div>
-    `;
+    el.innerHTML =
+      '<div class="opt-key">' + keys[i] + '</div>' +
+      '<div class="opt-text"></div>' +
+      '<div class="opt-feedback"></div>';
+    el.querySelector('.opt-text').textContent = opt;
     el.onclick = () => selectAnswer(el, i);
     wrap.appendChild(el);
   });
+
+  // if this question was already answered, restore its colored state
+  if (answered) {
+    const opts = wrap.querySelectorAll('.option');
+    opts.forEach(o => o.classList.add('locked'));
+    const chosen = q.chosenIdx;
+    if (chosen === q.ans) {
+      opts[chosen].classList.add('correct');
+      opts[chosen].querySelector('.opt-feedback').textContent = '\u2713';
+    } else {
+      opts[chosen].classList.add('wrong');
+      opts[chosen].querySelector('.opt-feedback').textContent = '\u2717';
+      opts[q.ans].classList.add('correct');
+      opts[q.ans].querySelector('.opt-feedback').textContent = '\u2713';
+    }
+  }
+
+  updateNavButtons();
+}
+
+function updateNavButtons() {
+  const q = questions[current];
+  const isAnswered = (q.chosenIdx !== undefined && q.chosenIdx !== null);
+  const isLast = (current === questions.length - 1);
+
+  // Previous button
+  const prevBtn = document.getElementById('prevBtn');
+  prevBtn.disabled = (current === 0);
+
+  // Next button
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.textContent = isLast ? 'Natijani ko\'rish \u2713' : 'Keyingisi \u2192';
+  nextBtn.disabled = !isAnswered;
+
+  // Hint
+  const hint = document.getElementById('answerHint');
+  if (isAnswered) {
+    hint.textContent = '';
+  } else {
+    hint.textContent = 'Davom etish uchun javob bering';
+  }
 }
 
 function selectAnswer(el, idx) {
@@ -789,24 +941,26 @@ function selectAnswer(el, idx) {
   const opts = document.querySelectorAll('.option');
   opts.forEach(o => o.classList.add('locked'));
 
+  // record the choice on the question itself so it survives navigation
+  q.chosenIdx = idx;
+
   if (idx === q.ans) {
     el.classList.add('correct');
-    el.querySelector('.opt-feedback').textContent = '✓';
-    results.push({ q: q.q, chosen: q.opts[idx], correct: q.opts[q.ans], ok: true });
+    el.querySelector('.opt-feedback').textContent = '\u2713';
   } else {
     el.classList.add('wrong');
-    el.querySelector('.opt-feedback').textContent = '✗';
+    el.querySelector('.opt-feedback').textContent = '\u2717';
     opts[q.ans].classList.add('correct');
-    opts[q.ans].querySelector('.opt-feedback').textContent = '✓';
-    results.push({ q: q.q, chosen: q.opts[idx], correct: q.opts[q.ans], ok: false });
+    opts[q.ans].querySelector('.opt-feedback').textContent = '\u2713';
   }
 
-  const nextBtn = document.getElementById('nextBtn');
-  nextBtn.textContent = (current === questions.length - 1) ? 'Natijani ko\'rish ✓' : 'Keyingisi →';
-  document.getElementById('nextRow').classList.add('visible');
+  updateNavButtons();
 }
 
 function nextQuestion() {
+  const q = questions[current];
+  // require an answer before moving on
+  if (q.chosenIdx === undefined || q.chosenIdx === null) return;
   if (current < questions.length - 1) {
     current++;
     renderQuestion();
@@ -815,108 +969,113 @@ function nextQuestion() {
   }
 }
 
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function showResult() {
+  // build the results list from each question's stored answer
+  results = questions.map(q => ({
+    q: q.q,
+    chosen: q.opts[q.chosenIdx],
+    correct: q.opts[q.ans],
+    ok: (q.chosenIdx === q.ans)
+  }));
+
   const total = results.length;
   const correct = results.filter(r => r.ok).length;
   const pct = Math.round((correct / total) * 100);
 
   let grade, gradeColor, msg;
   if (pct < 60) {
-    grade = '⚠ Tayyorgarlik kerak';
+    grade = '\u26a0 Tayyorgarlik kerak';
     gradeColor = 'var(--red)';
-    msg = `Natijangiz <b>${pct}%</b> ni tashkil etdi. Bu — qoniqarsiz natija. Materiallarni qayta o'qib, mavzularni mukammalroq o'zlashtirishingiz tavsiya etiladi. Yana harakat qilib ko'ring!`;
+    msg = 'Natijangiz <b>' + pct + '%</b> ni tashkil etdi. Bu \u2014 qoniqarsiz natija. Materiallarni qayta o\'qib, mavzularni mukammalroq o\'zlashtirishingiz tavsiya etiladi. Yana harakat qilib ko\'ring!';
   } else if (pct <= 85) {
-    grade = '✓ Qoniqarli natija';
+    grade = '\u2713 Qoniqarli natija';
     gradeColor = '#c98a00';
-    msg = `Natijangiz <b>${pct}%</b>. Yaxshi! Sizning bilim darajangiz qoniqarli, lekin harakatdan to'xtamang — yana bir oz mashq qilsangiz natija a'lo bo'ladi!`;
+    msg = 'Natijangiz <b>' + pct + '%</b>. Yaxshi! Sizning bilim darajangiz qoniqarli, lekin harakatdan to\'xtamang \u2014 yana bir oz mashq qilsangiz natija a\'lo bo\'ladi!';
   } else {
-    grade = '★ A\'lo natija!';
+    grade = '\u2605 A\'lo natija!';
     gradeColor = 'var(--green)';
-    msg = `Natijangiz <b>${pct}%</b>. Ajoyib! Siz bu mavzuni mukammal o'zlashtirgansiz. Tabriklayman, shu zo'r natijangizni saqlab qoling!`;
+    msg = 'Natijangiz <b>' + pct + '%</b>. Ajoyib! Siz bu mavzuni mukammal o\'zlashtirgansiz. Tabriklayman, shu zo\'r natijangizni saqlab qoling!';
   }
 
-  const r = 50, circ = 2 * Math.PI * r;
+  const rad = 50, circ = 2 * Math.PI * rad;
   const dashoff = circ - (pct / 100) * circ;
   const ringColor = pct < 60 ? '#c8281c' : pct <= 85 ? '#f4b41a' : '#2e8b3e';
 
   const wrongList = results.filter(r => !r.ok);
   const correctList = results.filter(r => r.ok);
 
-  let html = `
-    <div class="result-header">
-      <div class="score-block">
-        <div class="score-circle">
-          <svg viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="${r}" fill="#fff" stroke="#d0d0d0" stroke-width="8"/>
-            <circle cx="60" cy="60" r="${r}" fill="none" stroke="${ringColor}" stroke-width="8"
-              stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashoff}"
-              transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 1s ease"/>
-          </svg>
-          <div class="score-val">
-            <div class="pct" style="color:${ringColor}">${pct}%</div>
-            <div class="label">natija</div>
-          </div>
-        </div>
-      </div>
-      <div class="result-body">
-        <div class="result-grade" style="color:${gradeColor}">${grade}</div>
-        <div class="result-msg">${msg}</div>
-        <div class="result-stats">
-          <div class="stat-chip green">✓ To'g'ri: ${correct}</div>
-          <div class="stat-chip red">✗ Noto'g'ri: ${total - correct}</div>
-          <div class="stat-chip" style="border-color:var(--gray-3);color:var(--gray-5)">Jami: ${total}</div>
-        </div>
-      </div>
-    </div>
-  `;
+  let html =
+    '<div class="result-header">' +
+      '<div class="score-block">' +
+        '<div class="score-circle">' +
+          '<svg viewBox="0 0 120 120">' +
+            '<circle cx="60" cy="60" r="' + rad + '" fill="#fff" stroke="#d0d0d0" stroke-width="8"/>' +
+            '<circle cx="60" cy="60" r="' + rad + '" fill="none" stroke="' + ringColor + '" stroke-width="8" ' +
+              'stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + dashoff + '" ' +
+              'transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 1s ease"/>' +
+          '</svg>' +
+          '<div class="score-val">' +
+            '<div class="pct" style="color:' + ringColor + '">' + pct + '%</div>' +
+            '<div class="label">natija</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="result-body">' +
+        '<div class="result-grade" style="color:' + gradeColor + '">' + grade + '</div>' +
+        '<div class="result-msg">' + msg + '</div>' +
+        '<div class="result-stats">' +
+          '<div class="stat-chip green">\u2713 To\'g\'ri: ' + correct + '</div>' +
+          '<div class="stat-chip red">\u2717 Noto\'g\'ri: ' + (total - correct) + '</div>' +
+          '<div class="stat-chip" style="border-color:var(--gray-3);color:var(--gray-5)">Jami: ' + total + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
 
   if (wrongList.length) {
-    html += `
-      <div class="result-list-section">
-        <div class="result-list-head fail">✗ Noto'g'ri javoblar (${wrongList.length} ta)</div>
-        <table class="result-table">
-          ${wrongList.map((r, i) => `
-            <tr>
-              <td><span class="fail-icon">✗</span></td>
-              <td>
-                <div class="result-q">${i + 1}. ${r.q}</div>
-                <div class="result-a">
-                  Sizning javobingiz: <span class="chosen">${r.chosen}</span><br>
-                  To'g'ri javob: <span class="right">${r.correct}</span>
-                </div>
-              </td>
-            </tr>
-          `).join('')}
-        </table>
-      </div>
-    `;
+    html += '<div class="result-list-section">' +
+      '<div class="result-list-head fail">\u2717 Noto\'g\'ri javoblar (' + wrongList.length + ' ta)</div>' +
+      '<table class="result-table">' +
+      wrongList.map((r, i) =>
+        '<tr><td><span class="fail-icon">\u2717</span></td><td>' +
+          '<div class="result-q">' + (i + 1) + '. ' + escapeHtml(r.q) + '</div>' +
+          '<div class="result-a">Sizning javobingiz: <span class="chosen">' + escapeHtml(r.chosen) + '</span><br>' +
+          'To\'g\'ri javob: <span class="right">' + escapeHtml(r.correct) + '</span></div>' +
+        '</td></tr>'
+      ).join('') +
+      '</table></div>';
   }
 
   if (correctList.length) {
-    html += `
-      <div class="result-list-section">
-        <div class="result-list-head ok">✓ To'g'ri javoblar (${correctList.length} ta)</div>
-        <table class="result-table">
-          ${correctList.map((r, i) => `
-            <tr>
-              <td><span class="ok-icon">✓</span></td>
-              <td>
-                <div class="result-q">${i + 1}. ${r.q}</div>
-                <div class="result-a">Javob: <span class="right">${r.correct}</span></div>
-              </td>
-            </tr>
-          `).join('')}
-        </table>
-      </div>
-    `;
+    html += '<div class="result-list-section">' +
+      '<div class="result-list-head ok">\u2713 To\'g\'ri javoblar (' + correctList.length + ' ta)</div>' +
+      '<table class="result-table">' +
+      correctList.map((r, i) =>
+        '<tr><td><span class="ok-icon">\u2713</span></td><td>' +
+          '<div class="result-q">' + (i + 1) + '. ' + escapeHtml(r.q) + '</div>' +
+          '<div class="result-a">Javob: <span class="right">' + escapeHtml(r.correct) + '</span></div>' +
+        '</td></tr>'
+      ).join('') +
+      '</table></div>';
   }
 
-  html += `
-    <div class="result-actions">
-      <button class="btn-secondary" onclick="restartCurrent()">⟳ Yana ishlash</button>
-      <button class="btn-primary" onclick="goHome()">⌂ Asosiy menyuga qaytish</button>
-    </div>
-  `;
+  html += '<div class="result-actions">' +
+    '<button class="btn-secondary" onclick="restartCurrent()">\u21bb Yana ishlash</button>' +
+    '<button class="btn-primary" onclick="goHome()">\u8962 Asosiy menyuga qaytish</button>' +
+    '</div>';
 
   document.getElementById('resultContent').innerHTML = html;
   showView('result');
@@ -931,7 +1090,7 @@ function showView(name) {
 
 function goHome() {
   document.getElementById('restartBtn').style.display = 'none';
-  document.getElementById('sbSection').textContent = 'Bo\'lim: —';
+  document.getElementById('sbSection').textContent = 'Bo\'lim: \u2014';
   document.getElementById('sbProgress').textContent = 'Holat: tayyor';
   showView('home');
 }
@@ -939,7 +1098,8 @@ function goHome() {
 function tickClock() {
   const d = new Date();
   const pad = n => String(n).padStart(2, '0');
-  const t = `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  const t = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' +
+            pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
   document.getElementById('sbTime').textContent = t;
 }
 setInterval(tickClock, 1000);
@@ -947,6 +1107,5 @@ tickClock();
 
 buildHome();
 </script>
-
 </body>
 </html>
